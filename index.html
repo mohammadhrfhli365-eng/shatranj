@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شطرنج‌یار | بازی و آموزش</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/main.css"><link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<header><div><h1>♟ شطرنج‌یار</h1><small>بازی کن، یاد بگیر، قوی‌تر شو</small></div><button class="btn secondary" onclick="show('home')">صفحه اصلی</button></header>
+<main>
+<section id="home" class="screen active menu-screen">
+ <div class="menu-hero"><div class="hero-shade"><span class="hero-kicker">SHATRANJ-YAR</span><h2>شطرنج‌یار</h2><p>یک حرکت تا یک تجربه تازه</p></div></div>
+ <div class="menu-intro"><h2>شروع بازی</h2><p>دوست داری با دوستت بازی کنی یا با ربات؟</p></div>
+ <div class="menu-grid">
+  <div class="menu-card featured" onclick="show('friendSetup')"><div class="ico">♟♟</div><div><h2>بازی دونفره</h2><p>دو نفر، یک گوشی، روبه‌روی هم</p></div><span class="card-arrow">←</span></div>
+  <div class="menu-card" onclick="show('color')"><div class="ico">♞</div><div><h2>بازی با ربات</h2><p>یک رنگ انتخاب کن و شروع کن</p></div><span class="card-arrow">←</span></div>
+  <div class="menu-card" onclick="openSettings()"><div class="ico">⚙</div><div><h2>تنظیمات</h2><p>صدا و راهنمای حرکت</p></div><span class="card-arrow">←</span></div>
+  <div class="menu-card" onclick="show('lessons')"><div class="ico">♜</div><div><h2>آموزش شطرنج</h2><p>یادگیری حرکت مهره‌ها</p></div><span class="card-arrow">←</span></div>
+  <div class="menu-card" onclick="show('pieces')"><div class="ico">♛</div><div><h2>راهنمای مهره‌ها</h2><p>آشنایی با مهره‌های شطرنج</p></div><span class="card-arrow">←</span></div>
+ </div>
+</section>
+<section id="friendSetup" class="screen panel"><h2>بازی با دوستان</h2><p>گوشی را بین دو نفر بگذارید؛ یک نفر سمت بالای صفحه و نفر دیگر پایین صفحه می‌نشیند.</p><div class="choice"><button onclick="startLocalGame()">👬 شروع بازی دو نفره<br><small>روی یک گوشی</small></button><button onclick="show('home')">↩ بازگشت<br><small>صفحه اصلی</small></button></div><p class="muted">نوبت‌ها به‌ترتیب عوض می‌شوند؛ صفحه ثابت می‌ماند تا هر دو بازیکن جای مهره‌های خود را راحت ببینند.</p></section>
+<section id="settings" class="screen panel"><div class="topline"><h2>⚙️ تنظیمات بازی</h2><button class="btn secondary" onclick="show('home')">بازگشت</button></div>
+ <div class="setting-row"><div><b>🎨 تم صفحه</b><small>ظاهر کلی شطرنج‌یار</small></div><select id="themeSetting" onchange="applySettings()"><option value="samurai">چوبی و طلایی</option><option value="beach">ساحلی</option><option value="dark">تیره</option></select></div>
+ <div class="setting-row"><div><b>🟫 رنگ صفحه شطرنج</b><small>رنگ خانه‌های روشن و تیره</small></div><select id="boardSetting" onchange="applySettings()"><option value="classic">کرم و زرشکی</option><option value="wood">چوبی</option><option value="ocean">آبی دریا</option></select></div>
+ <div class="setting-row"><div><b>🔊 صدای حرکت مهره‌ها</b><small>هنگام حرکت صدای کوتاه پخش شود</small></div><input id="soundSetting" type="checkbox" onchange="applySettings()"></div>
+ <div class="setting-row"><div><b>✨ نمایش حرکت‌های مجاز</b><small>خانه‌هایی که مهره می‌تواند برود مشخص شوند</small></div><input id="hintsSetting" type="checkbox" checked onchange="applySettings()"></div>
+ <div class="setting-row"><div><b>✋ سرعت حرکت دست</b><small>سرعت انیمیشن دست در بازی دونفره</small></div><select id="handSetting" onchange="applySettings()"><option value="fast">سریع</option><option value="normal" selected>معمولی</option><option value="slow">آرام</option></select></div>
+ <div class="setting-actions"><button class="btn" onclick="applySettings(true)">ذخیره تنظیمات</button><button class="btn secondary" onclick="resetSettings()">بازگشت به پیش‌فرض</button></div><p id="settingsSaved" class="muted" aria-live="polite">تنظیمات روی همین دستگاه ذخیره می‌شوند.</p>
+</section>
+<section id="color" class="screen panel"><h2>با کدام ادمک بازی می‌کنی؟</h2><p>رنگ مهره‌های خودت را انتخاب کن:</p><div class="choice"><button onclick="startGame('w')">♔ سفید<br><small>شروع‌کننده بازی</small></button><button onclick="startGame('b')">♚ سیاه<br><small>ربات اول بازی می‌کند</small></button></div><button class="btn secondary" onclick="show('home')">بازگشت</button></section>
+<section id="game" class="screen">
+ <div class="topline"><h2 id="gameTitle">بازی با ربات</h2><div><button class="btn secondary" onclick="resetGame()">شروع دوباره</button> <button class="btn secondary" onclick="show('home')">منو</button></div></div>
+ <div class="panel game-stats"><div class="timer-label">زمان باقی‌مانده</div><div id="clock" aria-live="off">05:00</div></div>
+ <div id="blackPlayer" class="player-strip" style="display:none"><span><b>بازیکن سیاه</b><small>سمت بالای گوشی</small></span><span class="avatar">♚</span></div><div class="local-hint" id="localHint" style="display:none">نوبت سفید</div><div class="panel game-layout"><div class="board-wrap"><div id="board" class="board"></div><div id="handCursor" class="hand-cursor">✋</div></div><aside class="sidebox"><div id="whitePlayer" class="player-strip" style="display:none"><span><b>بازیکن سفید</b><small>سمت پایین گوشی</small></span><span class="avatar">♔</span></div><div id="status" class="status">نوبت سفید</div><p id="turninfo" class="turn-info">روی مهره خودت بزن، سپس خانه مقصد را انتخاب کن.</p></aside></div>
+</section>
+<section id="lessons" class="screen panel"><div class="topline"><h2>آموزش شطرنج</h2><button class="btn secondary" onclick="show('home')">بازگشت</button></div><p>در شطرنج هر بازیکن ۱۶ مهره دارد. هدف، مات کردن شاه حریف است.</p><ol class="lesson-list"><li><b>پیاده ♟:</b> یک خانه رو به جلو می‌رود؛ در حرکت اول می‌تواند دو خانه برود و مهره حریف را مورب می‌زند.</li><li><b>رخ ♜:</b> مستقیم، افقی یا عمودی حرکت می‌کند.</li><li><b>فیل ♝:</b> فقط مورب حرکت می‌کند.</li><li><b>اسب ♞:</b> به شکل حرف L حرکت می‌کند و از روی مهره‌ها می‌پرد.</li><li><b>وزیر ♛:</b> مستقیم و مورب حرکت می‌کند؛ قوی‌ترین مهره است.</li><li><b>شاه ♚:</b> یک خانه در هر جهت حرکت می‌کند؛ باید از کیش و مات دور بماند.</li></ol><p class="hint">نکته: سفید همیشه اولین حرکت را انجام می‌دهد.</p></section>
+<section id="pieces" class="screen panel"><div class="topline"><h2>نشانه‌های مهره‌ها</h2><button class="btn secondary" onclick="show('home')">بازگشت</button></div><div class="piece-guide" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))"><div><b>♔ ♚</b> شاه — حرکت یک خانه</div><div><b>♕ ♛</b> وزیر — همه جهت‌ها</div><div><b>♖ ♜</b> رخ — افقی و عمودی</div><div><b>♗ ♝</b> فیل — مورب</div><div><b>♘ ♞</b> اسب — حرکت L شکل</div><div><b>♙ ♟</b> پیاده — رو به جلو</div></div><p>مهره‌های روشن برای سفید و مهره‌های تیره برای سیاه هستند. در صفحه بازی، نشانه تمام مهره‌ها همیشه دیده می‌شود.</p></section>
+</main>
+<script src="js/vendor-loader.js" defer></script>
+<script src="js/app.js" defer></script>
+<script src="js/effects.js" defer></script>
+</body></html>
