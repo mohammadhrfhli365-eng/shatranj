@@ -343,7 +343,6 @@ header{gap:8px}header>div:first-child{min-width:0}
   <div class="form-field"><label for="authPassword">رمز عبور</label><input id="authPassword" type="password" minlength="6" autocomplete="current-password" placeholder="حداقل ۶ کاراکتر"></div>
  </div>
  <div class="action-row"><button class="btn" onclick="registerAccount()">ساخت حساب جدید</button><button class="btn secondary" onclick="loginAccount()">ورود به حساب</button></div>
- <p id="authMessage" class="notice" aria-live="polite">برای حساب آنلاین همه دانش‌آموزان، باید اتصال پایگاه داده ابری فعال شود؛ این نسخه هنوز حساب مشترک اینترنتی ندارد.</p>
 </section>
 <section id="profile" class="screen panel">
  <div class="screen-heading"><h2>پروفایل بازیکن</h2><button class="btn secondary" onclick="show('home')">خانه</button></div>
@@ -364,7 +363,6 @@ header{gap:8px}header>div:first-child{min-width:0}
  <div class="promo-banner"><div><b>قهرمان شطرنج‌یار شو!</b><p style="margin:4px 0">هر برد ۳ امتیاز، هر مساوی ۱ امتیاز</p></div><div class="big">♛</div></div>
  <div class="feature-grid"><div class="stat-tile"><strong id="leaguePlayers">۰</strong><span>بازیکنان ثبت‌شده</span></div><div class="stat-tile"><strong id="leagueRank">—</strong><span>رتبه شما</span></div><div class="stat-tile"><strong id="leagueTop">—</strong><span>صدرنشین</span></div></div>
  <div class="table-wrap"><table class="league-table"><thead><tr><th>رتبه</th><th>بازیکن</th><th>امتیاز</th><th>برد</th><th>مساوی</th><th>باخت</th><th>بازی</th></tr></thead><tbody id="leagueBody"></tbody></table></div>
- <p class="notice">تا پیش از اتصال پایگاه داده ابری، جدول رتبه‌بندی فقط حساب‌های همین دستگاه را نشان می‌دهد.</p>
 </section>
 <section id="friendSetup" class="screen panel"><h2>بازی با دوستان</h2><p>گوشی را بین دو نفر بگذارید؛ یک نفر سمت بالای صفحه و نفر دیگر پایین صفحه می‌نشیند.</p><div class="choice"><button onclick="startLocalGame()">👬 شروع بازی دو نفره<br><small>روی یک گوشی</small></button><button onclick="show('home')">↩ بازگشت<br><small>صفحه اصلی</small></button></div><p class="muted">نوبت‌ها به‌ترتیب عوض می‌شوند؛ صفحه ثابت می‌ماند تا هر دو بازیکن جای مهره‌های خود را راحت ببینند.</p></section>
 <section id="settings" class="screen panel"><div class="topline"><h2>⚙️ تنظیمات بازی</h2><button class="btn secondary" onclick="show('home')">بازگشت</button></div>
