@@ -336,11 +336,14 @@ header{gap:8px}header>div:first-child{min-width:0}
 
 <section id="auth" class="screen panel">
  <div class="screen-heading"><h2>👤 ورود به شطرنج‌یار</h2><button class="btn secondary" onclick="show('home')">بازگشت</button></div>
- <p>برای ثبت آمار بازی‌ها و حضور در جدول رتبه‌بندی، حساب خودت را بساز.</p>
+ <p>برای ثبت آمار بازی‌ها و حضور در جدول رتبه‌بندی، حساب ابری بساز. حساب تو روی سرور ذخیره می‌شود.</p>
  <div class="form-grid">
   <div class="form-field full"><label for="authDisplay">نام نمایشی</label><input id="authDisplay" maxlength="24" placeholder="مثلاً محمدحسن"></div>
-  <div class="form-field"><label for="authUsername">نام کاربری</label><input id="authUsername" maxlength="18" autocomplete="username" placeholder="مثلاً chess_kid"></div>
-  <div class="form-field"><label for="authPassword">رمز عبور</label><input id="authPassword" type="password" minlength="6" autocomplete="current-password" placeholder="حداقل ۶ کاراکتر"></div>
+  <div class="form-field full"><label for="authEmail">ایمیل</label><input id="authEmail" type="email" autocomplete="email" maxlength="254" placeholder="مثلاً name@example.com" required></div>
+  <div class="form-field"><label for="authUsername">نام کاربری (هنگام ثبت‌نام)</label><input id="authUsername" maxlength="18" autocomplete="username" placeholder="مثلاً chess_kid"></div>
+  <div class="form-field"><label for="authPassword">رمز عبور</label><input id="authPassword" type="password" minlength="8" autocomplete="new-password" placeholder="حداقل ۸ کاراکتر"></div>
+  <p class="muted full" style="grid-column:1/-1;margin:0">برای ورود به حساب قبلی، ایمیل ثبت‌نام و رمز عبور را وارد کن.</p>
+  <p id="authMessage" class="notice full" aria-live="polite" style="grid-column:1/-1;margin:0"></p>
  </div>
  <div class="action-row"><button class="btn" onclick="registerAccount()">ساخت حساب جدید</button><button class="btn secondary" onclick="loginAccount()">ورود به حساب</button></div>
 </section>
@@ -356,7 +359,7 @@ header{gap:8px}header>div:first-child{min-width:0}
   <div class="stat-tile"><strong id="statRate">۰٪</strong><span>درصد برد</span></div>
  </div>
  <div class="action-row"><button class="btn" onclick="openLeague()">🏆 مشاهده رتبه من</button><button class="btn secondary" onclick="logoutAccount()">خروج از حساب</button></div>
- <p class="notice">آمار برد و باخت فعلاً از بازی با ربات ثبت می‌شود. بازی دونفره روی یک دستگاه در آمار شخصی حساب نمی‌شود.</p>
+ <p class="notice">آمار بازی با ربات در سرور ثبت می‌شود. بازی دونفره روی یک دستگاه در آمار شخصی حساب نمی‌شود.</p>
 </section>
 <section id="league" class="screen panel">
  <div class="screen-heading"><h2>🏆 لیگ شطرنج‌یار</h2><button class="btn secondary" onclick="show('home')">خانه</button></div>
@@ -413,80 +416,94 @@ function resetSettings(){gameSettings={...defaultSettings};try{localStorage.remo
 function playMoveSound(){if(!gameSettings.sound)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=520;g.gain.setValueAtTime(.045,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.09);o.start();o.stop(c.currentTime+.1);o.onended=()=>c.close()}catch(e){}}
 
 
-/* Account and league layer — local prototype */
-const ACCOUNT_KEY='shatranjAccountsV3_EMPTY', ACTIVE_KEY='shatranjActiveV3_EMPTY';
-let sessionFinalized=false;
-function readAccounts(){try{return JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'{}')}catch(e){return {}}}
-function writeAccounts(a){localStorage.setItem(ACCOUNT_KEY,JSON.stringify(a))}
-function activeUser(){const u=localStorage.getItem(ACTIVE_KEY);return u?readAccounts()[u]||null:null}
+/* Account and league layer — Appwrite Cloud (no local account database) */
+const APPWRITE_ENDPOINT='https://fra.cloud.appwrite.io/v1';
+const APPWRITE_PROJECT='6b1032990009cd5cf297';
+const APPWRITE_DATABASE='6b1033a30025131cee53';
+const APPWRITE_TABLE='6b1033c20030033b2e37';
+const APPWRITE_ROWS=`/tablesdb/${APPWRITE_DATABASE}/tables/${APPWRITE_TABLE}/rows`;
+let cloudUser=null, cloudProfile=null, cloudReady=false, sessionFinalized=false;
+async function appwriteRequest(path,method='GET',body){
+ const options={method,credentials:'include',headers:{'X-Appwrite-Project':APPWRITE_PROJECT,'Accept':'application/json'}};
+ if(body!==undefined){options.headers['Content-Type']='application/json';options.body=JSON.stringify(body)}
+ const response=await fetch(APPWRITE_ENDPOINT+path,options);
+ let data={};try{data=await response.json()}catch(e){}
+ if(!response.ok){const err=new Error(data.message||`خطای ارتباط با سرور (${response.status})`);err.code=response.status;err.type=data.type;throw err}
+ return data;
+}
 function setAuthMessage(msg,error=false){const el=document.getElementById('authMessage');if(el){el.textContent=msg;el.classList.toggle('danger-note',error)}}
-async function passwordDigest(value){
- if(!window.crypto||!crypto.subtle) throw Error('برای ساخت حساب امن، سایت را با اینترنت و نشانی HTTPS باز کن.');
- const bytes=new TextEncoder().encode(value),hash=await crypto.subtle.digest('SHA-256',bytes);
- return Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,'0')).join('');
+function cleanProfile(row){return {username:row.username||'',userId:row.userId||'',displayName:row.displayName||'بازیکن',wins:Number(row.wins)||0,draws:Number(row.draws)||0,losses:Number(row.losses)||0,joined:row.joined||''}}
+function activeUser(){return cloudUser&&cloudProfile?cloudProfile:null}
+function syncHeader(){const u=activeUser(),name=document.getElementById('headerUser'),avatar=document.getElementById('headerAvatar');if(name)name.textContent=u?u.displayName:'ورود / ثبت‌نام';if(avatar)avatar.textContent=u?'♟':'♙'}
+async function getProfileRow(userId){return await appwriteRequest(APPWRITE_ROWS+'/'+encodeURIComponent(userId))}
+async function ensureProfileRow(user,username='',displayName=''){
+ try{return cleanProfile(await getProfileRow(user.$id))}catch(e){if(e.code!==404)throw e}
+ if(!username||!displayName)throw new Error('پروفایل این حساب هنوز ساخته نشده است. برای تکمیل پروفایل دوباره ثبت‌نام نکن؛ با پشتیبانی سایت تماس بگیر.');
+ const row={username,userId:user.$id,displayName,wins:0,draws:0,losses:0,joined:new Date().toISOString()};
+ const permissions=[`read("any")`,`update("user:${user.$id}")`];
+ try{return cleanProfile(await appwriteRequest(APPWRITE_ROWS,'POST',{rowId:user.$id,data:row,permissions}))}
+ catch(e){if(e.code===409)return cleanProfile(await getProfileRow(user.$id));throw e}
 }
-function syncHeader(){
- const u=activeUser(),name=document.getElementById('headerUser'),avatar=document.getElementById('headerAvatar');
- if(name)name.textContent=u?u.displayName:'ورود / ثبت‌نام';
- if(avatar)avatar.textContent=u?'♟':'♙';
+async function restoreCloudSession(){
+ try{cloudUser=await appwriteRequest('/account');cloudProfile=await ensureProfileRow(cloudUser);}
+ catch(e){cloudUser=null;cloudProfile=null;}
+ cloudReady=true;syncHeader();
 }
-function openProfile(){
- const u=activeUser();if(!u){show('auth');return}
- document.getElementById('profileName').textContent=u.displayName;
- document.getElementById('profileHandle').textContent='@'+u.username;
- document.getElementById('profileJoined').textContent='عضویت: '+(u.joined||'امروز');
- document.getElementById('profileAvatar').textContent='♟';
- const games=u.wins+u.draws+u.losses,points=u.wins*3+u.draws;
- const values={statPoints:points,statWins:u.wins,statDraws:u.draws,statLosses:u.losses,statPlayed:games,statRate:(games?Math.round(u.wins/games*100):0)+'٪'};
- Object.entries(values).forEach(([id,val])=>document.getElementById(id).textContent=val);
- show('profile');
+const authReady=restoreCloudSession();
+async function refreshProfile(){if(!cloudUser)throw new Error('ابتدا وارد حساب شو.');cloudProfile=cleanProfile(await getProfileRow(cloudUser.$id));return cloudProfile}
+async function openProfile(){
+ if(!activeUser()){show('auth');return}
+ try{const u=await refreshProfile();document.getElementById('profileName').textContent=u.displayName;document.getElementById('profileHandle').textContent='@'+u.username;document.getElementById('profileJoined').textContent='عضویت: '+(u.joined?new Date(u.joined).toLocaleDateString('fa-IR'):'امروز');document.getElementById('profileAvatar').textContent='♟';
+ const games=u.wins+u.draws+u.losses,points=u.wins*3+u.draws;const values={statPoints:points,statWins:u.wins,statDraws:u.draws,statLosses:u.losses,statPlayed:games,statRate:(games?Math.round(u.wins/games*100):0)+'٪'};Object.entries(values).forEach(([id,val])=>document.getElementById(id).textContent=val);show('profile');}
+ catch(e){show('auth');setAuthMessage('دریافت پروفایل انجام نشد: '+e.message,true)}
+}
+async function listAllProfiles(){
+ const rows=[];let offset=0;
+ while(true){const q=new URLSearchParams();q.append('queries[]','limit(100)');q.append('queries[]',`offset(${offset})`);
+ const result=await appwriteRequest(APPWRITE_ROWS+'?'+q.toString());rows.push(...(result.rows||[]));if(!result.rows||result.rows.length<100)break;offset+=100;if(offset>=5000)break;}
+ return rows.map(cleanProfile);
 }
 async function registerAccount(){
- const display=(document.getElementById('authDisplay').value||'').trim();
- const username=(document.getElementById('authUsername').value||'').trim().toLowerCase();
- const password=document.getElementById('authPassword').value||'';
- if(display.length<2||!/^[a-z0-9_]{3,18}$/.test(username)||password.length<6){setAuthMessage('نام نمایشی حداقل ۲ حرف، نام کاربری ۳ تا ۱۸ حرف انگلیسی و رمز حداقل ۶ کاراکتر باشد.',true);return}
- const accounts=readAccounts();if(accounts[username]){setAuthMessage('این نام کاربری قبلاً ثبت شده است. وارد حساب شو.',true);return}
- try{
-  const salt=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>x.toString(16).padStart(2,'0')).join('');
-  const passHash=await passwordDigest(salt+password);
-  accounts[username]={username,displayName:display,salt,passHash,wins:0,draws:0,losses:0,joined:new Date().toLocaleDateString('fa-IR')};
-  writeAccounts(accounts);localStorage.setItem(ACTIVE_KEY,username);syncHeader();setAuthMessage('حساب ساخته شد! به شطرنج‌یار خوش آمدی.');openProfile();
+ const display=(document.getElementById('authDisplay').value||'').trim();const email=(document.getElementById('authEmail').value||'').trim().toLowerCase();const username=(document.getElementById('authUsername').value||'').trim().toLowerCase();const password=document.getElementById('authPassword').value||'';
+ if(display.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!/^[a-z0-9_]{3,18}$/.test(username)||password.length<8){setAuthMessage('نام نمایشی حداقل ۲ حرف، ایمیل معتبر، نام کاربری ۳ تا ۱۸ حرف انگلیسی و رمز حداقل ۸ کاراکتر وارد کن.',true);return}
+ try{setAuthMessage('در حال بررسی نام کاربری و ساخت حساب روی سرور…');const all=await listAllProfiles();if(all.some(x=>x.username.toLowerCase()===username)){setAuthMessage('این نام کاربری قبلاً ثبت شده است؛ نام دیگری انتخاب کن.',true);return}
+ const user=await appwriteRequest('/account','POST',{userId:'unique()',email,password,name:display});
+ await appwriteRequest('/account/sessions/email','POST',{email,password});cloudUser=await appwriteRequest('/account');cloudProfile=await ensureProfileRow(cloudUser,username,display);syncHeader();setAuthMessage('حساب ابری ساخته شد! به شطرنج‌یار خوش آمدی.');await openProfile();
  }catch(e){setAuthMessage(e.message||'ساخت حساب انجام نشد.',true)}
 }
 async function loginAccount(){
- const username=(document.getElementById('authUsername').value||'').trim().toLowerCase(),password=document.getElementById('authPassword').value||'';
- const u=readAccounts()[username];if(!u){setAuthMessage('این حساب پیدا نشد. ابتدا ثبت‌نام کن.',true);return}
- try{if(await passwordDigest((u.salt||'')+password)!==u.passHash){setAuthMessage('رمز عبور اشتباه است.',true);return}
- localStorage.setItem(ACTIVE_KEY,username);syncHeader();openProfile();
+ const email=(document.getElementById('authEmail').value||'').trim().toLowerCase();const password=document.getElementById('authPassword').value||'';
+ if(!email||password.length<1){setAuthMessage('برای ورود، ایمیل ثبت‌نام و رمز عبور را وارد کن.',true);return}
+ try{setAuthMessage('در حال ورود به حساب ابری…');await appwriteRequest('/account/sessions/email','POST',{email,password});cloudUser=await appwriteRequest('/account');cloudProfile=await ensureProfileRow(cloudUser);syncHeader();await openProfile();
  }catch(e){setAuthMessage(e.message||'ورود انجام نشد.',true)}
 }
-function logoutAccount(){localStorage.removeItem(ACTIVE_KEY);syncHeader();show('home')}
-function openLeague(){
- const accounts=readAccounts(),all=Object.values(accounts).sort((a,b)=>(b.wins*3+b.draws)-(a.wins*3+a.draws)||b.wins-a.wins);
- const me=activeUser(),body=document.getElementById('leagueBody');
- document.getElementById('leaguePlayers').textContent=all.length;
- const rank=me?all.findIndex(x=>x.username===me.username)+1:0;
- document.getElementById('leagueRank').textContent=rank?('#'+rank):'—';
- document.getElementById('leagueTop').textContent=all[0]?all[0].displayName:'—';
- body.innerHTML=all.length?all.map((u,i)=>`<tr class="${me&&u.username===me.username?'me':''}"><td>${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td><td>${escapeHtml(u.displayName)}<br><small>@${escapeHtml(u.username)}</small></td><td><b>${u.wins*3+u.draws}</b></td><td>${u.wins}</td><td>${u.draws}</td><td>${u.losses}</td><td>${u.wins+u.draws+u.losses}</td></tr>`).join(''):'<tr><td colspan="7">هنوز بازیکنی ثبت‌نام نکرده است. اولین نفر باش!</td></tr>';
- show('league');
+async function logoutAccount(){try{await appwriteRequest('/account/sessions/current','DELETE')}catch(e){}cloudUser=null;cloudProfile=null;syncHeader();show('home')}
+async function openLeague(){
+ const body=document.getElementById('leagueBody');body.innerHTML='<tr><td colspan="7">در حال دریافت رتبه‌بندی آنلاین…</td></tr>';show('league');
+ try{const all=await listAllProfiles();all.sort((a,b)=>(b.wins*3+b.draws)-(a.wins*3+a.draws)||b.wins-a.wins||a.username.localeCompare(b.username));const me=activeUser();document.getElementById('leaguePlayers').textContent=all.length;const rank=me?all.findIndex(x=>x.userId===me.userId)+1:0;document.getElementById('leagueRank').textContent=rank?'#'+rank:'—';document.getElementById('leagueTop').textContent=all[0]?all[0].displayName:'—';body.innerHTML=all.length?all.map((u,i)=>`<tr class="${me&&u.userId===me.userId?'me':''}"><td>${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td><td>${escapeHtml(u.displayName)}<br><small>@${escapeHtml(u.username)}</small></td><td><b>${u.wins*3+u.draws}</b></td><td>${u.wins}</td><td>${u.draws}</td><td>${u.losses}</td><td>${u.wins+u.draws+u.losses}</td></tr>`).join(''):'<tr><td colspan="7">هنوز بازیکنی ثبت‌نام نکرده است. اولین نفر باش!</td></tr>'}
+ catch(e){body.innerHTML=`<tr><td colspan="7">دریافت جدول ناموفق بود: ${escapeHtml(e.message)}</td></tr>`}
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function requireAccount(){if(activeUser())return true;show('auth');setAuthMessage('برای ثبت آمار و بازی در شطرنج‌یار، ابتدا وارد حساب شو.');return false}
-function recordBotResult(){
- if(sessionFinalized||localTwoPlayer||!game||!game.game_over())return;
- sessionFinalized=true;const username=localStorage.getItem(ACTIVE_KEY),accounts=readAccounts(),u=username&&accounts[username];if(!u)return;
- if(game.in_draw())u.draws++;else if(game.in_checkmate()){if(game.turn()!==human)u.wins++;else u.losses++}
- else return;
- accounts[username]=u;writeAccounts(accounts);
- const outcome=game.in_draw()?'مساوی ثبت شد':(game.turn()!==human?'بردت ثبت شد!':'باخت ثبت شد');
- const info=document.getElementById('turninfo');if(info)info.textContent+=' • '+outcome+'؛ آمار پروفایلت به‌روزرسانی شد.';
+function requireAccount(){if(activeUser())return true;show('auth');setAuthMessage(cloudReady?'برای ثبت آمار و بازی، ابتدا وارد حساب ابری شو.':'در حال بررسی ورود به سرور هستیم؛ چند لحظه دیگر دوباره تلاش کن.');return false}
+async function saveGameResult(result){
+ if(!cloudUser||!cloudProfile)return false;
+ const column=result==='win'?'wins':result==='draw'?'draws':'losses';
+ await appwriteRequest(`${APPWRITE_ROWS}/${encodeURIComponent(cloudUser.$id)}/${column}/increment`,'PATCH',{value:1});
+ cloudProfile=await refreshProfile();return true;
 }
+async function recordBotResult(){
+ if(sessionFinalized||localTwoPlayer||!game||!game.game_over())return;
+ sessionFinalized=true;let result=null;if(game.in_draw())result='draw';else if(game.in_checkmate())result=game.turn()!==human?'win':'loss';if(!result)return;
+ const outcome=result==='draw'?'مساوی ثبت شد':result==='win'?'بردت ثبت شد!':'باخت ثبت شد';const info=document.getElementById('turninfo');
+ try{await saveGameResult(result);if(info)info.textContent+=' • '+outcome+'؛ آمار روی سرور ذخیره شد.'}
+ catch(e){if(info)info.textContent+=' • نتیجه بازی شد اما ذخیره آمار ناموفق بود؛ از بازی دوباره خودداری کن و به مدیر اطلاع بده. '+e.message}
+}
+async function recordTimeoutLoss(){if(sessionFinalized||localTwoPlayer||!cloudUser)return;sessionFinalized=true;try{await saveGameResult('loss')}catch(e){document.getElementById('status').textContent+=' ذخیره آمار ناموفق بود.'}}
 
 function show(id){document.body.classList.toggle('local-mode',id==='game'&&localTwoPlayer);document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id!=='game')clearInterval(clockInterval)}
 loadSettings();
 syncHeader();
+authReady.then(()=>syncHeader());
 if(document.getElementById('themeSetting')){document.getElementById('themeSetting').value=gameSettings.theme;document.getElementById('boardSetting').value=gameSettings.board;document.getElementById('soundSetting').checked=gameSettings.sound;document.getElementById('hintsSetting').checked=gameSettings.hints;document.getElementById('handSetting').value=gameSettings.hand;applySettings();}
 let clockInterval=null,remaining=300,clockStarted=false;
 function drawClock(){
@@ -499,7 +516,7 @@ function startClock(){
  clockInterval=setInterval(()=>{
   if(!game||game.game_over()){clearInterval(clockInterval);return;}
   remaining=Math.max(0,remaining-1);drawClock();
-  if(remaining===0){clearInterval(clockInterval);document.getElementById('status').textContent='⏰ زمان ۵ دقیقه‌ای تمام شد!';if(game&&!localTwoPlayer&&!sessionFinalized){sessionFinalized=true;const un=localStorage.getItem(ACTIVE_KEY),ac=readAccounts();if(un&&ac[un]){ac[un].losses++;writeAccounts(ac);}}}
+  if(remaining===0){clearInterval(clockInterval);document.getElementById('status').textContent='⏰ زمان ۵ دقیقه‌ای تمام شد!';if(game&&!localTwoPlayer&&!sessionFinalized)recordTimeoutLoss();}
  },1000);
 }
 async function startGame(color){if(!requireAccount())return;sessionFinalized=false;localTwoPlayer=false;document.getElementById('blackPlayer').style.display='none';document.getElementById('whitePlayer').style.display='none';document.getElementById('localHint').style.display='none';document.getElementById('handCursor').style.display='none';document.getElementById('gameTitle').textContent='بازی با ربات';if(!(await window.ensureChessLib())){alert('برای اجرای بازی، اتصال اینترنت را روشن کن و دوباره تلاش کن.');return;}human=color;robotThinking=false;game=new Chess();selected=null;startClock();show('game');document.getElementById('turninfo').textContent='تو: '+(human==='w'?'سفید':'سیاه');render();if(human==='b')setTimeout(robotMove,450)}
