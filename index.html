@@ -2,7 +2,7 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>شطرنج‌یار | بازی و آموزش</title>
+<title>شطرنج‌یار | بازی، لیگ و پروفایل بازیکنان</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><style>
 
 :root{
@@ -125,6 +125,11 @@ button.secondary,.btn.secondary{background:linear-gradient(135deg,#13566a,#1a829
 input,select,textarea{background:#071e30!important;color:#f8edda!important;border:1px solid #55bdb277!important;border-radius:12px!important}
 #board,.board,.chess-board{border:5px solid #d9b15c!important;border-radius:10px!important;box-shadow:0 0 0 2px #572f1a,0 18px 48px #0009,0 0 35px #3cb4a344!important;overflow:hidden}
 .piece{filter:drop-shadow(0 3px 2px #0007);transition:transform .18s ease,filter .18s ease}.piece:hover{transform:scale(1.12)}
+/* Smooth chess-piece travel between squares */
+.piece-flight{position:fixed;z-index:99999;display:flex;align-items:center;justify-content:center;pointer-events:none;font-family:"Segoe UI Symbol","DejaVu Sans",serif;font-size:clamp(34px,7vw,58px);line-height:1;filter:drop-shadow(0 8px 5px #0009);will-change:transform;transition:transform .36s cubic-bezier(.2,.82,.25,1)}
+.sq.arrival-hidden{color:transparent!important;text-shadow:none!important}
+@media(prefers-reduced-motion:reduce){.piece-flight{transition:none!important}}
+
 @keyframes screenRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
@@ -284,10 +289,36 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @keyframes floatSlow{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 @media(max-width:700px){.menu-hero{animation:none}.card:hover,.panel:hover{transform:none}}
 
+
+/* SHATRANJ-YAR 2.0 — account and league */
+.account-chip{display:flex;align-items:center;gap:8px;background:#292338;border:1px solid #e7b85b66;border-radius:999px;padding:6px 11px;color:#ffe8b1;font:700 12px inherit;cursor:pointer}
+.account-chip .mini-avatar{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e7b85b,#8f1d35);color:#211725;font-size:15px}
+header{gap:8px}header>div:first-child{min-width:0}
+.header-actions{display:flex;align-items:center;gap:8px}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:15px}
+.stat-tile{background:linear-gradient(145deg,#30273b,#1b1928);border:1px solid #e7b85b44;border-radius:16px;padding:13px;text-align:center}
+.stat-tile strong{display:block;font-size:25px;color:var(--gold2);line-height:1.3}.stat-tile span{font-size:11px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form-field{display:flex;flex-direction:column;gap:5px}.form-field.full{grid-column:1/-1}
+.form-field label{font-size:12px;color:#e7c98e;font-weight:700}
+.form-field input{width:100%;padding:12px;border-radius:12px;border:1px solid #80634b;background:#151321;color:#fff;font:inherit;outline:none}
+.form-field input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #e7b85b22}
+.action-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.notice{padding:10px 12px;border-radius:12px;background:#5caa9120;border:1px solid #5caa9155;color:#bdebd9;font-size:12px;line-height:1.8}
+.danger-note{background:#c8324518;border-color:#c8324566;color:#ffd0d0}
+.table-wrap{overflow:auto;border:1px solid #e7b85b44;border-radius:15px;margin-top:12px}
+.league-table{width:100%;border-collapse:collapse;min-width:520px;font-size:13px}
+.league-table th{background:#30263a;color:#f5d98e;padding:12px 9px;text-align:center}
+.league-table td{padding:11px 9px;text-align:center;border-top:1px solid #ffffff12;color:#f4e8dc}
+.league-table tr.me{background:#e7b85b18}.rank-medal{font-size:18px}
+.profile-hero{display:flex;align-items:center;gap:14px;padding:17px;border-radius:18px;background:linear-gradient(120deg,#48283d,#211c30);border:1px solid #e7b85b55}
+.profile-avatar{width:60px;height:60px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:31px;background:linear-gradient(145deg,#f6d98b,#a52d45);color:#211725}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.account-chip{padding:5px 8px}.header-actions .btn{font-size:11px;padding:8px}}
+
 </style>
 </head>
 <body>
-<header><div><h1>♟ شطرنج‌یار</h1><small>بازی کن، یاد بگیر، قوی‌تر شو</small></div><button class="btn secondary" onclick="show('home')">صفحه اصلی</button></header>
+<header><div><h1>♟ شطرنج‌یار</h1><small>بازی کن، یاد بگیر، قوی‌تر شو</small></div><div class="header-actions"><button class="account-chip" onclick="openProfile()"><span class="mini-avatar" id="headerAvatar">♟</span><span id="headerUser">ورود / ثبت‌نام</span></button><button class="btn secondary" onclick="show('home')">خانه</button></div></header>
 <main>
 <section id="home" class="screen active menu-screen">
  <div class="menu-hero"><div class="hero-shade"><span class="hero-kicker">SHATRANJ-YAR</span><h2>شطرنج‌یار</h2><p>یک حرکت تا یک تجربه تازه</p></div></div>
@@ -298,7 +329,42 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
   <div class="menu-card" onclick="openSettings()"><div class="ico">⚙</div><div><h2>تنظیمات</h2><p>صدا و راهنمای حرکت</p></div><span class="card-arrow">←</span></div>
   <div class="menu-card" onclick="show('lessons')"><div class="ico">♜</div><div><h2>آموزش شطرنج</h2><p>یادگیری حرکت مهره‌ها</p></div><span class="card-arrow">←</span></div>
   <div class="menu-card" onclick="show('pieces')"><div class="ico">♛</div><div><h2>راهنمای مهره‌ها</h2><p>آشنایی با مهره‌های شطرنج</p></div><span class="card-arrow">←</span></div>
+  <div class="menu-card featured" onclick="openProfile()"><div class="ico">👤</div><div><h2>حساب کاربری من</h2><p>پروفایل، آمار و سوابق بازی</p></div><span class="card-arrow">←</span></div>
+  <div class="menu-card" onclick="openLeague()"><div class="ico">🏆</div><div><h2>لیگ و رتبه‌بندی</h2><p>جدول امتیازها و بهترین بازیکنان</p></div><span class="card-arrow">←</span>
  </div>
+</section>
+
+<section id="auth" class="screen panel">
+ <div class="screen-heading"><h2>👤 ورود به شطرنج‌یار</h2><button class="btn secondary" onclick="show('home')">بازگشت</button></div>
+ <p>برای ثبت آمار بازی‌ها و حضور در جدول رتبه‌بندی، حساب خودت را بساز.</p>
+ <div class="form-grid">
+  <div class="form-field full"><label for="authDisplay">نام نمایشی</label><input id="authDisplay" maxlength="24" placeholder="مثلاً محمدحسن"></div>
+  <div class="form-field"><label for="authUsername">نام کاربری</label><input id="authUsername" maxlength="18" autocomplete="username" placeholder="مثلاً chess_kid"></div>
+  <div class="form-field"><label for="authPassword">رمز عبور</label><input id="authPassword" type="password" minlength="6" autocomplete="current-password" placeholder="حداقل ۶ کاراکتر"></div>
+ </div>
+ <div class="action-row"><button class="btn" onclick="registerAccount()">ساخت حساب جدید</button><button class="btn secondary" onclick="loginAccount()">ورود به حساب</button></div>
+ <p id="authMessage" class="notice" aria-live="polite">برای حساب آنلاین همه دانش‌آموزان، باید اتصال پایگاه داده ابری فعال شود؛ این نسخه هنوز حساب مشترک اینترنتی ندارد.</p>
+</section>
+<section id="profile" class="screen panel">
+ <div class="screen-heading"><h2>پروفایل بازیکن</h2><button class="btn secondary" onclick="show('home')">خانه</button></div>
+ <div class="profile-hero"><div class="profile-avatar" id="profileAvatar">♟</div><div><h2 id="profileName" style="margin:0">بازیکن</h2><p id="profileHandle" style="margin:2px 0">نام کاربری</p><small id="profileJoined" class="muted">عضو شطرنج‌یار</small></div></div>
+ <div class="feature-grid">
+  <div class="stat-tile"><strong id="statPoints">0</strong><span>امتیاز لیگ</span></div>
+  <div class="stat-tile"><strong id="statWins">0</strong><span>برد</span></div>
+  <div class="stat-tile"><strong id="statDraws">0</strong><span>مساوی</span></div>
+  <div class="stat-tile"><strong id="statLosses">0</strong><span>باخت</span></div>
+  <div class="stat-tile"><strong id="statPlayed">0</strong><span>کل بازی‌ها</span></div>
+  <div class="stat-tile"><strong id="statRate">۰٪</strong><span>درصد برد</span></div>
+ </div>
+ <div class="action-row"><button class="btn" onclick="openLeague()">🏆 مشاهده رتبه من</button><button class="btn secondary" onclick="logoutAccount()">خروج از حساب</button></div>
+ <p class="notice">آمار برد و باخت فعلاً از بازی با ربات ثبت می‌شود. بازی دونفره روی یک دستگاه در آمار شخصی حساب نمی‌شود.</p>
+</section>
+<section id="league" class="screen panel">
+ <div class="screen-heading"><h2>🏆 لیگ شطرنج‌یار</h2><button class="btn secondary" onclick="show('home')">خانه</button></div>
+ <div class="promo-banner"><div><b>قهرمان شطرنج‌یار شو!</b><p style="margin:4px 0">هر برد ۳ امتیاز، هر مساوی ۱ امتیاز</p></div><div class="big">♛</div></div>
+ <div class="feature-grid"><div class="stat-tile"><strong id="leaguePlayers">۰</strong><span>بازیکنان ثبت‌شده</span></div><div class="stat-tile"><strong id="leagueRank">—</strong><span>رتبه شما</span></div><div class="stat-tile"><strong id="leagueTop">—</strong><span>صدرنشین</span></div></div>
+ <div class="table-wrap"><table class="league-table"><thead><tr><th>رتبه</th><th>بازیکن</th><th>امتیاز</th><th>برد</th><th>مساوی</th><th>باخت</th><th>بازی</th></tr></thead><tbody id="leagueBody"></tbody></table></div>
+ <p class="notice">تا پیش از اتصال پایگاه داده ابری، جدول رتبه‌بندی فقط حساب‌های همین دستگاه را نشان می‌دهد.</p>
 </section>
 <section id="friendSetup" class="screen panel"><h2>بازی با دوستان</h2><p>گوشی را بین دو نفر بگذارید؛ یک نفر سمت بالای صفحه و نفر دیگر پایین صفحه می‌نشیند.</p><div class="choice"><button onclick="startLocalGame()">👬 شروع بازی دو نفره<br><small>روی یک گوشی</small></button><button onclick="show('home')">↩ بازگشت<br><small>صفحه اصلی</small></button></div><p class="muted">نوبت‌ها به‌ترتیب عوض می‌شوند؛ صفحه ثابت می‌ماند تا هر دو بازیکن جای مهره‌های خود را راحت ببینند.</p></section>
 <section id="settings" class="screen panel"><div class="topline"><h2>⚙️ تنظیمات بازی</h2><button class="btn secondary" onclick="show('home')">بازگشت</button></div>
@@ -314,6 +380,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
  <div class="topline"><h2 id="gameTitle">بازی با ربات</h2><div><button class="btn secondary" onclick="resetGame()">شروع دوباره</button> <button class="btn secondary" onclick="show('home')">منو</button></div></div>
  <div class="panel game-stats"><div class="timer-label">زمان باقی‌مانده</div><div id="clock" aria-live="off">05:00</div></div>
  <div id="blackPlayer" class="player-strip" style="display:none"><span><b>بازیکن سیاه</b><small>سمت بالای گوشی</small></span><span class="avatar">♚</span></div><div class="local-hint" id="localHint" style="display:none">نوبت سفید</div><div class="panel game-layout"><div class="board-wrap"><div id="board" class="board"></div><div id="handCursor" class="hand-cursor">✋</div></div><aside class="sidebox"><div id="whitePlayer" class="player-strip" style="display:none"><span><b>بازیکن سفید</b><small>سمت پایین گوشی</small></span><span class="avatar">♔</span></div><div id="status" class="status">نوبت سفید</div><p id="turninfo" class="turn-info">روی مهره خودت بزن، سپس خانه مقصد را انتخاب کن.</p></aside></div>
+
 </section>
 <section id="lessons" class="screen panel"><div class="topline"><h2>آموزش شطرنج</h2><button class="btn secondary" onclick="show('home')">بازگشت</button></div><p>در شطرنج هر بازیکن ۱۶ مهره دارد. هدف، مات کردن شاه حریف است.</p><ol class="lesson-list"><li><b>پیاده ♟:</b> یک خانه رو به جلو می‌رود؛ در حرکت اول می‌تواند دو خانه برود و مهره حریف را مورب می‌زند.</li><li><b>رخ ♜:</b> مستقیم، افقی یا عمودی حرکت می‌کند.</li><li><b>فیل ♝:</b> فقط مورب حرکت می‌کند.</li><li><b>اسب ♞:</b> به شکل حرف L حرکت می‌کند و از روی مهره‌ها می‌پرد.</li><li><b>وزیر ♛:</b> مستقیم و مورب حرکت می‌کند؛ قوی‌ترین مهره است.</li><li><b>شاه ♚:</b> یک خانه در هر جهت حرکت می‌کند؛ باید از کیش و مات دور بماند.</li></ol><p class="hint">نکته: سفید همیشه اولین حرکت را انجام می‌دهد.</p></section>
 <section id="pieces" class="screen panel"><div class="topline"><h2>نشانه‌های مهره‌ها</h2><button class="btn secondary" onclick="show('home')">بازگشت</button></div><div class="piece-guide" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))"><div><b>♔ ♚</b> شاه — حرکت یک خانه</div><div><b>♕ ♛</b> وزیر — همه جهت‌ها</div><div><b>♖ ♜</b> رخ — افقی و عمودی</div><div><b>♗ ♝</b> فیل — مورب</div><div><b>♘ ♞</b> اسب — حرکت L شکل</div><div><b>♙ ♟</b> پیاده — رو به جلو</div></div><p>مهره‌های روشن برای سفید و مهره‌های تیره برای سیاه هستند. در صفحه بازی، نشانه تمام مهره‌ها همیشه دیده می‌شود.</p></section>
@@ -338,7 +405,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 
 const glyph={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'};
 const names={k:'شاه',q:'وزیر',r:'رخ',b:'فیل',n:'اسب',p:'پیاده'};
-let game=null,human='w',selected=null,legalTargets=[],localTwoPlayer=false;
+let game=null,human='w',selected=null,legalTargets=[],localTwoPlayer=false,isAnimating=false;
 const defaultSettings={theme:'samurai',board:'wood',sound:false,hints:true,hand:'normal',time:300};
 let gameSettings={...defaultSettings};
 function openSettings(){const s=loadSettings();document.getElementById('themeSetting').value=s.theme;document.getElementById('boardSetting').value=s.board;document.getElementById('soundSetting').checked=s.sound;document.getElementById('hintsSetting').checked=s.hints;document.getElementById('handSetting').value=s.hand;show('settings')}
@@ -347,8 +414,81 @@ function applySettings(showMessage=false){gameSettings={theme:document.getElemen
 function resetSettings(){gameSettings={...defaultSettings};try{localStorage.removeItem('shatranjSettings')}catch(e){};openSettings();applySettings(true);document.getElementById('settingsSaved').textContent='تنظیمات به حالت پیش‌فرض برگشت.'}
 function playMoveSound(){if(!gameSettings.sound)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;const c=new C(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=520;g.gain.setValueAtTime(.045,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.09);o.start();o.stop(c.currentTime+.1);o.onended=()=>c.close()}catch(e){}}
 
+
+/* Account and league layer — local prototype */
+const ACCOUNT_KEY='shatranjAccountsV3_EMPTY', ACTIVE_KEY='shatranjActiveV3_EMPTY';
+let sessionFinalized=false;
+function readAccounts(){try{return JSON.parse(localStorage.getItem(ACCOUNT_KEY)||'{}')}catch(e){return {}}}
+function writeAccounts(a){localStorage.setItem(ACCOUNT_KEY,JSON.stringify(a))}
+function activeUser(){const u=localStorage.getItem(ACTIVE_KEY);return u?readAccounts()[u]||null:null}
+function setAuthMessage(msg,error=false){const el=document.getElementById('authMessage');if(el){el.textContent=msg;el.classList.toggle('danger-note',error)}}
+async function passwordDigest(value){
+ if(!window.crypto||!crypto.subtle) throw Error('برای ساخت حساب امن، سایت را با اینترنت و نشانی HTTPS باز کن.');
+ const bytes=new TextEncoder().encode(value),hash=await crypto.subtle.digest('SHA-256',bytes);
+ return Array.from(new Uint8Array(hash)).map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+function syncHeader(){
+ const u=activeUser(),name=document.getElementById('headerUser'),avatar=document.getElementById('headerAvatar');
+ if(name)name.textContent=u?u.displayName:'ورود / ثبت‌نام';
+ if(avatar)avatar.textContent=u?'♟':'♙';
+}
+function openProfile(){
+ const u=activeUser();if(!u){show('auth');return}
+ document.getElementById('profileName').textContent=u.displayName;
+ document.getElementById('profileHandle').textContent='@'+u.username;
+ document.getElementById('profileJoined').textContent='عضویت: '+(u.joined||'امروز');
+ document.getElementById('profileAvatar').textContent='♟';
+ const games=u.wins+u.draws+u.losses,points=u.wins*3+u.draws;
+ const values={statPoints:points,statWins:u.wins,statDraws:u.draws,statLosses:u.losses,statPlayed:games,statRate:(games?Math.round(u.wins/games*100):0)+'٪'};
+ Object.entries(values).forEach(([id,val])=>document.getElementById(id).textContent=val);
+ show('profile');
+}
+async function registerAccount(){
+ const display=(document.getElementById('authDisplay').value||'').trim();
+ const username=(document.getElementById('authUsername').value||'').trim().toLowerCase();
+ const password=document.getElementById('authPassword').value||'';
+ if(display.length<2||!/^[a-z0-9_]{3,18}$/.test(username)||password.length<6){setAuthMessage('نام نمایشی حداقل ۲ حرف، نام کاربری ۳ تا ۱۸ حرف انگلیسی و رمز حداقل ۶ کاراکتر باشد.',true);return}
+ const accounts=readAccounts();if(accounts[username]){setAuthMessage('این نام کاربری قبلاً ثبت شده است. وارد حساب شو.',true);return}
+ try{
+  const salt=Array.from(crypto.getRandomValues(new Uint8Array(16))).map(x=>x.toString(16).padStart(2,'0')).join('');
+  const passHash=await passwordDigest(salt+password);
+  accounts[username]={username,displayName:display,salt,passHash,wins:0,draws:0,losses:0,joined:new Date().toLocaleDateString('fa-IR')};
+  writeAccounts(accounts);localStorage.setItem(ACTIVE_KEY,username);syncHeader();setAuthMessage('حساب ساخته شد! به شطرنج‌یار خوش آمدی.');openProfile();
+ }catch(e){setAuthMessage(e.message||'ساخت حساب انجام نشد.',true)}
+}
+async function loginAccount(){
+ const username=(document.getElementById('authUsername').value||'').trim().toLowerCase(),password=document.getElementById('authPassword').value||'';
+ const u=readAccounts()[username];if(!u){setAuthMessage('این حساب پیدا نشد. ابتدا ثبت‌نام کن.',true);return}
+ try{if(await passwordDigest((u.salt||'')+password)!==u.passHash){setAuthMessage('رمز عبور اشتباه است.',true);return}
+ localStorage.setItem(ACTIVE_KEY,username);syncHeader();openProfile();
+ }catch(e){setAuthMessage(e.message||'ورود انجام نشد.',true)}
+}
+function logoutAccount(){localStorage.removeItem(ACTIVE_KEY);syncHeader();show('home')}
+function openLeague(){
+ const accounts=readAccounts(),all=Object.values(accounts).sort((a,b)=>(b.wins*3+b.draws)-(a.wins*3+a.draws)||b.wins-a.wins);
+ const me=activeUser(),body=document.getElementById('leagueBody');
+ document.getElementById('leaguePlayers').textContent=all.length;
+ const rank=me?all.findIndex(x=>x.username===me.username)+1:0;
+ document.getElementById('leagueRank').textContent=rank?('#'+rank):'—';
+ document.getElementById('leagueTop').textContent=all[0]?all[0].displayName:'—';
+ body.innerHTML=all.length?all.map((u,i)=>`<tr class="${me&&u.username===me.username?'me':''}"><td>${i===0?'🥇':i===1?'🥈':i===2?'🥉':i+1}</td><td>${escapeHtml(u.displayName)}<br><small>@${escapeHtml(u.username)}</small></td><td><b>${u.wins*3+u.draws}</b></td><td>${u.wins}</td><td>${u.draws}</td><td>${u.losses}</td><td>${u.wins+u.draws+u.losses}</td></tr>`).join(''):'<tr><td colspan="7">هنوز بازیکنی ثبت‌نام نکرده است. اولین نفر باش!</td></tr>';
+ show('league');
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function requireAccount(){if(activeUser())return true;show('auth');setAuthMessage('برای ثبت آمار و بازی در شطرنج‌یار، ابتدا وارد حساب شو.');return false}
+function recordBotResult(){
+ if(sessionFinalized||localTwoPlayer||!game||!game.game_over())return;
+ sessionFinalized=true;const username=localStorage.getItem(ACTIVE_KEY),accounts=readAccounts(),u=username&&accounts[username];if(!u)return;
+ if(game.in_draw())u.draws++;else if(game.in_checkmate()){if(game.turn()!==human)u.wins++;else u.losses++}
+ else return;
+ accounts[username]=u;writeAccounts(accounts);
+ const outcome=game.in_draw()?'مساوی ثبت شد':(game.turn()!==human?'بردت ثبت شد!':'باخت ثبت شد');
+ const info=document.getElementById('turninfo');if(info)info.textContent+=' • '+outcome+'؛ آمار پروفایلت به‌روزرسانی شد.';
+}
+
 function show(id){document.body.classList.toggle('local-mode',id==='game'&&localTwoPlayer);document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id!=='game')clearInterval(clockInterval)}
 loadSettings();
+syncHeader();
 if(document.getElementById('themeSetting')){document.getElementById('themeSetting').value=gameSettings.theme;document.getElementById('boardSetting').value=gameSettings.board;document.getElementById('soundSetting').checked=gameSettings.sound;document.getElementById('hintsSetting').checked=gameSettings.hints;document.getElementById('handSetting').value=gameSettings.hand;applySettings();}
 let clockInterval=null,remaining=300,clockStarted=false;
 function drawClock(){
@@ -361,25 +501,44 @@ function startClock(){
  clockInterval=setInterval(()=>{
   if(!game||game.game_over()){clearInterval(clockInterval);return;}
   remaining=Math.max(0,remaining-1);drawClock();
-  if(remaining===0){clearInterval(clockInterval);document.getElementById('status').textContent='⏰ زمان ۵ دقیقه‌ای تمام شد!';game=null;}
+  if(remaining===0){clearInterval(clockInterval);document.getElementById('status').textContent='⏰ زمان ۵ دقیقه‌ای تمام شد!';if(game&&!localTwoPlayer&&!sessionFinalized){sessionFinalized=true;const un=localStorage.getItem(ACTIVE_KEY),ac=readAccounts();if(un&&ac[un]){ac[un].losses++;writeAccounts(ac);}}}
  },1000);
 }
-async function startGame(color){localTwoPlayer=false;document.getElementById('blackPlayer').style.display='none';document.getElementById('whitePlayer').style.display='none';document.getElementById('localHint').style.display='none';document.getElementById('handCursor').style.display='none';document.getElementById('gameTitle').textContent='بازی با ربات';if(!(await window.ensureChessLib())){alert('برای اجرای بازی، اتصال اینترنت را روشن کن و دوباره تلاش کن.');return;}human=color;robotThinking=false;game=new Chess();selected=null;startClock();show('game');document.getElementById('turninfo').textContent='تو: '+(human==='w'?'سفید':'سیاه');render();if(human==='b')setTimeout(robotMove,450)}
+async function startGame(color){if(!requireAccount())return;sessionFinalized=false;localTwoPlayer=false;document.getElementById('blackPlayer').style.display='none';document.getElementById('whitePlayer').style.display='none';document.getElementById('localHint').style.display='none';document.getElementById('handCursor').style.display='none';document.getElementById('gameTitle').textContent='بازی با ربات';if(!(await window.ensureChessLib())){alert('برای اجرای بازی، اتصال اینترنت را روشن کن و دوباره تلاش کن.');return;}human=color;robotThinking=false;game=new Chess();selected=null;startClock();show('game');document.getElementById('turninfo').textContent='تو: '+(human==='w'?'سفید':'سیاه');render();if(human==='b')setTimeout(robotMove,450)}
 async function startLocalGame(){
+ if(!requireAccount())return;sessionFinalized=false;
  if(!(await window.ensureChessLib())){alert('برای اجرای بازی، اتصال اینترنت را روشن کن و دوباره تلاش کن.');return;}
  localTwoPlayer=true;human='w';robotThinking=false;game=new Chess();selected=null;legalTargets=[];startClock();show('game');
  document.getElementById('gameTitle').textContent='بازی با دوستان';document.getElementById('turninfo').textContent='دو بازیکن — یک گوشی';
  document.getElementById('blackPlayer').style.display='flex';document.getElementById('whitePlayer').style.display='flex';document.getElementById('localHint').style.display='block';document.getElementById('handCursor').style.display='block';render();
 }
-function resetGame(){if(!game)return;robotThinking=false;game=new Chess();selected=null;startClock();render();if(human==='b')setTimeout(robotMove,450)}
+function resetGame(){if(!game)return;sessionFinalized=false;robotThinking=false;game=new Chess();selected=null;startClock();render();if(human==='b')setTimeout(robotMove,450)}
 function render(){
  const board=document.getElementById('board');board.innerHTML='';const viewColor=localTwoPlayer?'w':human; /* جهت صفحه در بازی دونفره ثابت می‌ماند */const rows=viewColor==='w'?'abcdefgh':'hgfedcba';const ranks=viewColor==='w'?'87654321':'12345678';const targets=legalTargets;board.style.transform='none';
- for(let ri=0;ri<8;ri++)for(let fi=0;fi<8;fi++){let sq=rows[fi]+ranks[ri],piece=game.get(sq),el=document.createElement('div');el.className='sq '+(((ri+fi)%2===0)?'light':'dark');if(selected===sq)el.classList.add('selected');if(targets.includes(sq))el.classList.add(piece?'capture':'target');if(piece){el.textContent=glyph[piece.color+piece.type];el.classList.add(piece.color==='w'?'whitepiece':'blackpiece');el.title=names[piece.type]+' '+(piece.color==='w'?'سفید':'سیاه')}el.onclick=()=>tap(sq);board.appendChild(el)}
+ for(let ri=0;ri<8;ri++)for(let fi=0;fi<8;fi++){let sq=rows[fi]+ranks[ri],piece=game.get(sq),el=document.createElement('div');el.className='sq '+(((ri+fi)%2===0)?'light':'dark');el.dataset.square=sq;if(selected===sq)el.classList.add('selected');if(targets.includes(sq))el.classList.add(piece?'capture':'target');if(piece){el.textContent=glyph[piece.color+piece.type];el.classList.add(piece.color==='w'?'whitepiece':'blackpiece');el.title=names[piece.type]+' '+(piece.color==='w'?'سفید':'سیاه')}el.onclick=()=>tap(sq);board.appendChild(el)}
  document.getElementById('status').textContent=game.in_checkmate()?'کیش و مات! '+(game.turn()==='w'?'سیاه':'سفید')+' برنده شد.':game.in_draw()?'بازی مساوی شد.':(game.turn()==='w'?'نوبت سفید':'نوبت سیاه')+(game.in_check()?' — کیش!':'');
  if(localTwoPlayer){const turnName=game.turn()==='w'?'سفید':'سیاه';document.getElementById('localHint').textContent=game.game_over()?'بازی به پایان رسید':('نوبت بازیکن '+turnName+' — از سمت خودش حرکت بدهد');document.getElementById('blackPlayer').classList.toggle('active-player',game.turn()==='b'&&!game.game_over());document.getElementById('whitePlayer').classList.toggle('active-player',game.turn()==='w'&&!game.game_over());}
+ recordBotResult();
+}
+function animatePieceMove(fromSq,toSq,piece){
+ const board=document.getElementById('board');
+ const fromEl=board.querySelector('[data-square="'+fromSq+'"]');
+ const toEl=board.querySelector('[data-square="'+toSq+'"]');
+ if(!fromEl||!toEl||!piece){isAnimating=false;return;}
+ const a=fromEl.getBoundingClientRect(),b=toEl.getBoundingClientRect();
+ const flight=document.createElement('div');
+ flight.className='piece-flight '+(piece.color==='w'?'whitepiece':'blackpiece');
+ flight.textContent=glyph[piece.color+piece.type];
+ flight.style.left=a.left+'px';flight.style.top=a.top+'px';
+ flight.style.width=a.width+'px';flight.style.height=a.height+'px';
+ document.body.appendChild(flight);toEl.classList.add('arrival-hidden');
+ const dx=b.left-a.left,dy=b.top-a.top;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{flight.style.transform='translate('+dx+'px,'+dy+'px)'}));
+ let finished=false;const finish=()=>{if(finished)return;finished=true;flight.remove();toEl.classList.remove('arrival-hidden');isAnimating=false;};
+ flight.addEventListener('transitionend',finish,{once:true});setTimeout(finish,430);
 }
 function animateHand(fromSq,toSq,mover){const hand=document.getElementById('handCursor');if(!localTwoPlayer||!hand)return;const findCenter=(sq)=>{const rows='abcdefgh',ranks='87654321'; /* مختصات دست روی صفحه ثابت */const f=rows.indexOf(sq[0]),r=ranks.indexOf(sq[1]);const el=document.getElementById('board').children[r*8+f];return el?{x:el.offsetLeft+el.offsetWidth/2,y:el.offsetTop+el.offsetHeight/2}:null};const a=findCenter(fromSq),b=findCenter(toSq);if(!a||!b)return;hand.textContent=mover==='w'?'✋':'🤚';hand.style.left=a.x+'px';hand.style.top=(mover==='w'?a.y+22:a.y-22)+'px';hand.classList.add('show','grab');setTimeout(()=>{hand.style.left=b.x+'px';hand.style.top=(mover==='w'?b.y+22:b.y-22)+'px';},170);setTimeout(()=>hand.classList.remove('show','grab'),560);}
-function tap(sq){if(!game||game.game_over()||(!localTwoPlayer&&game.turn()!==human)||robotThinking)return;let p=game.get(sq);if(selected){const from=selected,mover=game.turn();let m=game.move({from:selected,to:sq,promotion:'q'});if(m){playMoveSound();if(localTwoPlayer)animateHand(from,sq,mover);selected=null;legalTargets=[];render();if(!localTwoPlayer&&!game.game_over())setTimeout(robotMove,450);return}}
+function tap(sq){if(!game||game.game_over()||isAnimating||(!localTwoPlayer&&game.turn()!==human)||robotThinking)return;let p=game.get(sq);if(selected){const from=selected,mover=game.turn();let m=game.move({from:selected,to:sq,promotion:'q'});if(m){playMoveSound();selected=null;legalTargets=[];render();isAnimating=true;animatePieceMove(from,sq,game.get(sq));if(localTwoPlayer)animateHand(from,sq,mover);if(!localTwoPlayer&&!game.game_over())setTimeout(robotMove,500);return}}
  const canSelect=p&&p.color===(localTwoPlayer?game.turn():human);if(canSelect){selected=sq;legalTargets=gameSettings.hints?game.moves({square:sq,verbose:true}).map(m=>m.to):[]}else{selected=null;legalTargets=[]}render()}
 let robotThinking=false;
 function robotMove(){
@@ -406,10 +565,11 @@ function robotMove(){
     chosen=pool[Math.floor(Math.random()*pool.length)];
    }
    // اجرای حرکت با نشانه SAN؛ اگر نشد، خانه مبدا و مقصد را امتحان می‌کند.
+   const robotFrom=chosen.from,robotTo=chosen.to;
    let played=game.move(chosen.san);
    if(!played) played=game.move({from:chosen.from,to:chosen.to,promotion:'q'});
    if(!played) throw new Error('No legal robot move could be applied');
-   selected=null;legalTargets=[];render();
+   selected=null;legalTargets=[];render();isAnimating=true;animatePieceMove(robotFrom,robotTo,game.get(robotTo));
   }catch(err){
    console.error(err);
    // آخرین راه پشتیبان: اولین حرکت قانونی را اجرا کن.
@@ -419,7 +579,7 @@ function robotMove(){
      const m=fallback[0];
      let result=game.move(m.san);
      if(!result) result=game.move({from:m.from,to:m.to,promotion:'q'});
-     if(result){selected=null;legalTargets=[];render();}
+     if(result){selected=null;legalTargets=[];render();isAnimating=true;animatePieceMove(m.from,m.to,game.get(m.to));}
     }
    }catch(e){console.error(e);}
   }
