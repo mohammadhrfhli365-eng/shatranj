@@ -459,7 +459,7 @@ async function openProfile(){
 }
 async function listAllProfiles(){
  const rows=[];let offset=0;
- while(true){const q=new URLSearchParams();q.append('queries[]','limit(100)');q.append('queries[]',`offset(${offset})`);
+ while(true){const q=new URLSearchParams();q.append('queries[]',JSON.stringify({method:'limit',values:[100]}));q.append('queries[]',JSON.stringify({method:'offset',values:[offset]}));
  const result=await appwriteRequest(APPWRITE_ROWS+'?'+q.toString());rows.push(...(result.rows||[]));if(!result.rows||result.rows.length<100)break;offset+=100;if(offset>=5000)break;}
  return rows.map(cleanProfile);
 }
