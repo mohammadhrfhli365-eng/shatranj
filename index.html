@@ -975,12 +975,12 @@ async function deleteOnlineRoom(){
 async function refreshOnlineChat(silent=false){
  if(!currentOnlineRoom||!APPWRITE_MESSAGES_TABLE)return;
  try{
-  const qs=makeQueries([{method:'equal',attribute:'lobbyId',values:[currentOnlineRoom.$id]},{method:'limit',values:[100]},{method:'orderAsc',attribute:'createdAt'}]);
+  const qs=makeQueries([{method:'equal',attribute:'lobbyId',values:[currentOnlineRoom.$id]},{method:'limit',values:[100]}]);
   const result=await appwriteRequest(APPWRITE_MESSAGES_ROWS+'?'+qs);
-  const rows=result.rows||[];const box=document.getElementById('onlineChatMessages');
+  const rows=(result.rows||[]).sort((a,b)=>String(a.$createdAt||'').localeCompare(String(b.$createdAt||'')));const box=document.getElementById('onlineChatMessages');
   if(!rows.length){box.innerHTML='<div class="online-empty">هنوز پیامی ارسال نشده است.</div>';return}
   rows.forEach(r=>lastOnlineMessageIds.add(r.$id));
-  box.innerHTML=rows.map(r=>`<div class="online-chat-message ${r.senderUserId===cloudUser.$id?'mine':''}"><small>${escapeHtml(r.senderName||'بازیکن')} · ${new Date(r.createdAt||Date.now()).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}</small>${escapeHtml(r.body||'')}</div>`).join('');
+  box.innerHTML=rows.map(r=>`<div class="online-chat-message ${r.senderUserId===cloudUser.$id?'mine':''}"><small>${escapeHtml(r.senderName||'بازیکن')} · ${new Date(r.$createdAt||Date.now()).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}</small>${escapeHtml(r.body||'')}</div>`).join('');
   box.scrollTop=box.scrollHeight;const newest=rows[rows.length-1];if(newest&&newest.senderUserId!==cloudUser.$id&&newest.$id!==onlineLastToastId){onlineLastToastId=newest.$id;showOnlineToast(newest.senderName||'حریف',newest.body||'');}
  }catch(e){if(!silent)lobbyNotice('دریافت پیام‌ها انجام نشد: '+e.message,true)}
 }
@@ -994,7 +994,7 @@ async function sendOnlineMessage(event){
  const isMember=currentOnlineRoom.ownerUserId===cloudUser.$id||currentOnlineRoom.guestUserId===cloudUser.$id;
  if(!isMember){lobbyNotice('فقط دو بازیکن عضو اتاق می‌توانند پیام بدهند.',true);return}
  try{
-  const row={lobbyId:currentOnlineRoom.$id,senderUserId:cloudUser.$id,senderName:cloudProfile.displayName,body,createdAt:new Date().toISOString()};
+  const row={lobbyId:currentOnlineRoom.$id,senderUserId:cloudUser.$id,senderName:cloudProfile.displayName,body};
   // Message rows inherit the messages table permissions; custom user roles are not sent.
   await appwriteRequest(APPWRITE_MESSAGES_ROWS,'POST',{rowId:'unique()',data:row});
   input.value='';await refreshOnlineChat(true);
