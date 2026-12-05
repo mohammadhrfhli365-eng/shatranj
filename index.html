@@ -737,7 +737,7 @@ function onlineRoomCard(room){
  const id=room.$id, full=!!room.guestUserId, mine=cloudUser&&room.ownerUserId===cloudUser.$id;
  const status=full?'تکمیل ظرفیت':(room.status==='closed'?'بسته':'منتظر بازیکن دوم');
  const privateRoom=room.visibility==='private';
- const safeName=escapeHtml(room.roomName||'اتاق بدون نام');
+ const safeName=escapeHtml(room.lobbyName||'اتاق بدون نام');
  const owner=escapeHtml(room.ownerDisplayName||'بازیکن');
  const joinButton=full?'<button class="btn secondary" disabled>ظرفیت تکمیل است</button>':`<button class="btn" onclick="joinOnlineRoom('${id}')">${mine?'مشاهده اتاق':'ورود به این اتاق'}</button>`;
  return `<article class="online-room-card"><div class="online-room-top"><strong>${safeName}</strong><span class="online-status ${full?'full':''}">${status}</span></div><div class="online-room-meta"><span>سازنده: ${owner}</span><span>بازیکنان: ${full?'۲':'۱'} / ۲</span><span>${privateRoom?'🔒 رمزدار':'🌐 عمومی'}</span><span>کد: ${escapeHtml(id)}</span></div><div class="online-room-actions">${joinButton}</div></article>`;
@@ -770,7 +770,7 @@ async function createOnlineRoom(){
  try{
   onlineNotice('در حال ساخت اتاق روی سرور…');
   const passwordHash=await hashRoomPassword(password);
-  const row={ownerUserId:cloudUser.$id,ownerDisplayName:cloudProfile.displayName,guestUserId:'',guestDisplayName:'',roomName,visibility,passwordHash,status:'waiting',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  const row={ownerUserId:cloudUser.$id,ownerDisplayName:cloudProfile.displayName,guestUserId:'',guestDisplayName:'',lobbyName:roomName,visibility,passwordHash,status:'waiting',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   const permissions=[`read("any")`,`update("user:${cloudUser.$id}")`];
   const created=await appwriteRequest(roomRowsUrl(),'POST',{rowId:'unique()',data:row,permissions});
   document.getElementById('onlineRoomName').value='';document.getElementById('onlineRoomPassword').value='';
@@ -809,7 +809,7 @@ async function enterRoom(room){
 }
 async function openOnlineLobby(room){
  currentOnlineRoom=room;lastOnlineMessageIds=new Set();
- document.getElementById('onlineLobbyTitle').textContent=room.roomName||'اتاق شطرنج';
+ document.getElementById('onlineLobbyTitle').textContent=room.lobbyName||'اتاق شطرنج';
  const guest=room.guestDisplayName||'در انتظار بازیکن دوم';
  document.getElementById('onlineLobbyInfo').innerHTML=`سازنده: <b>${escapeHtml(room.ownerDisplayName||'بازیکن')}</b><br>بازیکن دوم: <b>${escapeHtml(guest)}</b><br>ظرفیت: <b>${room.guestUserId?'۲ از ۲':'۱ از ۲'}</b><br>کد اتاق: <b>${escapeHtml(room.$id)}</b>`;
  show('onlineLobby');lobbyNotice(room.guestUserId?'هر دو بازیکن وارد اتاق شده‌اند.':'منتظر ورود بازیکن دوم هستیم.');
