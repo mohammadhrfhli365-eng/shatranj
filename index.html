@@ -342,7 +342,7 @@ header{gap:8px}header>div:first-child{min-width:0}
   <div class="form-field full"><label for="authEmail">ایمیل</label><input id="authEmail" type="email" autocomplete="email" maxlength="254" placeholder="مثلاً name@example.com" required></div>
   <div class="form-field"><label for="authUsername">نام کاربری (هنگام ثبت‌نام)</label><input id="authUsername" maxlength="18" autocomplete="username" placeholder="مثلاً chess_kid"></div>
   <div class="form-field"><label for="authPassword">رمز عبور</label><input id="authPassword" type="password" minlength="8" autocomplete="new-password" placeholder="حداقل ۸ کاراکتر"></div>
-  <p class="muted full" style="grid-column:1/-1;margin:0">برای ورود به حساب قبلی، ایمیل ثبت‌نام و رمز عبور را وارد کن.</p>
+  <p class="muted full" style="grid-column:1/-1;margin:0">اگر این ایمیل قبلاً حساب دارد، نام نمایشی و نام کاربری لازم نیست؛ ایمیل و رمز قبلی را وارد کن و «ورود به حساب» را بزن.</p>
   <p id="authMessage" class="notice full" aria-live="polite" style="grid-column:1/-1;margin:0"></p>
  </div>
  <div class="action-row"><button class="btn" onclick="registerAccount()">ساخت حساب جدید</button><button class="btn secondary" onclick="loginAccount()">ورود به حساب</button></div>
@@ -420,7 +420,7 @@ function playMoveSound(){if(!gameSettings.sound)return;try{const C=window.AudioC
 const APPWRITE_ENDPOINT='https://fra.cloud.appwrite.io/v1';
 const APPWRITE_PROJECT='6b1032990009cd5cf297';
 const APPWRITE_DATABASE='6b1033a30025131cee53';
-const APPWRITE_TABLE='6b1033c20030033b2e37';
+const APPWRITE_TABLE='6b1059fb001168898f4b';
 const APPWRITE_ROWS=`/tablesdb/${APPWRITE_DATABASE}/tables/${APPWRITE_TABLE}/rows`;
 let cloudUser=null, cloudProfile=null, cloudReady=false, sessionFinalized=false;
 async function appwriteRequest(path,method='GET',body){
@@ -469,7 +469,15 @@ async function registerAccount(){
  try{setAuthMessage('در حال بررسی نام کاربری و ساخت حساب روی سرور…');const all=await listAllProfiles();if(all.some(x=>x.username.toLowerCase()===username)){setAuthMessage('این نام کاربری قبلاً ثبت شده است؛ نام دیگری انتخاب کن.',true);return}
  const user=await appwriteRequest('/account','POST',{userId:'unique()',email,password,name:display});
  await appwriteRequest('/account/sessions/email','POST',{email,password});cloudUser=await appwriteRequest('/account');cloudProfile=await ensureProfileRow(cloudUser,username,display);syncHeader();setAuthMessage('حساب ابری ساخته شد! به شطرنج‌یار خوش آمدی.');await openProfile();
- }catch(e){setAuthMessage(e.message||'ساخت حساب انجام نشد.',true)}
+ }catch(e){
+  const message=String(e.message||'');
+  const duplicate=e.code===409 || /already exists|user.*exists|same id|same email/i.test(message);
+  if(duplicate){
+   setAuthMessage('این ایمیل یا حساب قبلاً ثبت شده است. حساب جدید نساز؛ ایمیل و رمز عبور قبلی را وارد کن و روی «ورود به حساب» بزن.',true);
+  }else{
+   setAuthMessage(message||'ساخت حساب انجام نشد. اتصال اینترنت و تنظیمات سرور را بررسی کن.',true);
+  }
+ }
 }
 async function loginAccount(){
  const email=(document.getElementById('authEmail').value||'').trim().toLowerCase();const password=document.getElementById('authPassword').value||'';
