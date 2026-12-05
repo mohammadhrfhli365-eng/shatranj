@@ -575,7 +575,7 @@ async function createOnlineRoom(){
   const row={ownerUserId:cloudUser.$id,ownerDisplayName:cloudProfile.displayName,guestUserId:'',guestDisplayName:'',lobbyName:roomName,visibility,passwordHash,status:'waiting',gameState:new Chess().fen(),currentTurn:'w',moveCount:0,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
   // Omit custom row permissions here. Appwrite grants the creator default
   // row access; custom user roles require a verified user JWT.
-  const created=await appwriteRequest(roomRowsUrl(),'POST',{rowId:'unique()',data:row});
+  const created=await appwriteRequest(roomRowsUrl(),'POST',{rowId:'unique()',data:row,permissions:['read(\"any\")','update(\"any\")']});
   document.getElementById('onlineRoomName').value='';document.getElementById('onlineRoomPassword').value='';
   onlineNotice('اتاق ساخته شد. کد اتاق: '+created.$id);
   await openOnlineLobby(created);
