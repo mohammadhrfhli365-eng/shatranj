@@ -131,6 +131,40 @@
 @keyframes onlineCountPop{0%{transform:scale(.45);opacity:.2}45%{transform:scale(1.18);opacity:1}100%{transform:scale(1);opacity:1}}
 @media(max-width:600px){.online-game-area{padding:8px!important;margin:12px auto!important}.online-lobby-screen{padding:12px!important}.online-board .sq{font-size:clamp(25px,9vw,42px)!important}}
 
+/* ===== Online mode: premium dark / emerald / gold refresh ===== */
+#onlineRooms.screen,#onlineLobby.screen{background:radial-gradient(ellipse at 88% 0%,rgba(42,116,99,.22),transparent 42%),linear-gradient(145deg,#211d2d 0%,#151522 68%,#101019 100%)!important;border:1px solid rgba(226,190,111,.38)!important;box-shadow:0 22px 55px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.045)!important;color:#f7efdf!important}
+#onlineRooms .screen-heading,#onlineLobby .screen-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-bottom:14px;margin-bottom:12px;border-bottom:1px solid rgba(226,190,111,.22)}
+#onlineRooms .screen-heading h2,#onlineLobby .screen-heading h2{color:#f6d98b!important;letter-spacing:-.3px;text-shadow:0 3px 16px #0008}
+#onlineRooms>p{color:#d7ccbd!important}
+#onlineRooms .online-create-box,#onlineRooms .online-join-code{background:linear-gradient(145deg,rgba(48,43,62,.96),rgba(27,26,41,.98))!important;border:1px solid rgba(226,190,111,.32)!important;border-radius:20px!important;box-shadow:0 12px 30px #0003,inset 0 1px #ffffff0a!important;padding:clamp(14px,3vw,21px)!important}
+#onlineRooms .online-create-box h3,#onlineRooms .online-list-head h3{color:#f6d98b!important;font-size:17px!important;margin-bottom:13px!important}
+#onlineRooms label{display:block;color:#f2dfb8!important;font-weight:700;font-size:13px;margin:0 0 7px}
+#onlineRooms input,#onlineRooms select{width:100%;min-width:0;min-height:46px;padding:10px 13px;border-radius:12px;border:1px solid #a58a5d88;background:#171624;color:#fff3dc;font:500 14px Vazirmatn,Tahoma,sans-serif;outline:none}
+#onlineRooms input:focus,#onlineRooms select:focus{border-color:#f2ce7d;box-shadow:0 0 0 3px #e7b85b25}#onlineRooms input::placeholder{color:#a99eaa}
+#onlineRooms .action-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}#onlineRooms .action-row .btn{flex:1 1 170px}
+#onlineRooms .online-list-head{margin:25px 2px 12px;padding-bottom:10px;border-bottom:1px solid #e7b85b2b}#onlineRooms .online-list-head small{color:#bdb2c1!important}
+#onlineRooms .online-count{background:#5caa9125;color:#9ce1c2;border:1px solid #5caa9155;padding:6px 12px}
+#onlineRooms .online-room-list{gap:12px}#onlineRooms .online-room-card{background:linear-gradient(135deg,#302a3d,#201e2e)!important;border:1px solid #c5a15d66!important;border-radius:17px!important;box-shadow:0 10px 24px #0003,inset 0 1px #ffffff0a!important;padding:16px!important;color:#f5ead8!important}
+#onlineRooms .online-room-top strong{color:#ffe6b0!important;font-size:16px}#onlineRooms .online-room-meta{color:#d0c4d1!important}#onlineRooms .online-room-meta span{background:#ffffff0c;border:1px solid #ffffff0b}
+#onlineRooms .online-status{background:#4a9d7c2b;color:#a8e8c7;border:1px solid #5caa9144}#onlineRooms .online-status.full{background:#b832452b;color:#ffb2ba;border-color:#c8324555}
+#onlineRooms .online-empty{background:#ffffff05;color:#c9bdc9;border-color:#b79a6555}#onlineRooms .notice,#onlineLobby .notice{color:#f5d99a}
+#onlineLobby .online-lobby-info{background:linear-gradient(120deg,#2d293a,#211e30)!important;border:1px solid #d4b36a55;border-radius:16px!important;color:#f2e5cf!important;padding:15px 17px!important;line-height:2.05;box-shadow:inset 0 1px #ffffff0a}
+#onlineLobby .online-lobby-info b{color:#ffe2a0}
+#onlineLobby .online-game-area{width:min(100%,590px);margin:18px auto 10px;padding:15px;border:1px solid #d7b46b88;border-radius:22px;background:linear-gradient(145deg,#30283a,#191925);box-shadow:0 18px 38px #0006,inset 0 1px #fff2}
+#onlineLobby .online-player-tag{display:flex;align-items:center;gap:8px;min-height:43px;padding:9px 13px;margin:5px 0 12px;border-radius:12px;background:linear-gradient(100deg,#174e48,#1d3939);border:1px solid #77c7a155;color:#e5fff1;font-weight:800}
+#onlineLobby .online-player-tag.self{margin:12px 0 8px;background:linear-gradient(100deg,#49331f,#302539);border-color:#d9b66c66;color:#ffe7b5}
+#onlineLobby .online-board-frame{width:100%;max-width:540px;margin:0 auto;padding:7px;border-radius:15px;background:linear-gradient(135deg,#f4d58b,#9d6338 35%,#5a2939 70%,#e9c477);box-shadow:0 12px 30px #0008,inset 0 1px #fff9}
+#onlineLobby .online-board{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:2px solid #34202b;border-radius:9px;overflow:hidden;background:#34202b}
+#onlineLobby .online-board .sq{min-width:0;min-height:0;width:100%;height:100%;aspect-ratio:1;padding:0;margin:0;border:0;border-radius:0;display:flex;align-items:center;justify-content:center;font-family:"DejaVu Sans","Segoe UI Symbol","Noto Sans Symbols 2",serif;font-size:clamp(25px,7.5vw,54px)!important;line-height:1;cursor:pointer;appearance:none;-webkit-appearance:none;user-select:none}
+#onlineLobby .online-board .sq.light{background:#f1d9aa!important}#onlineLobby .online-board .sq.dark{background:#986047!important}
+#onlineLobby .online-board .sq.whitepiece{color:#fff9e9!important;-webkit-text-fill-color:#fff9e9!important;text-shadow:0 1px 1px #38252a,0 3px 5px #38252a,0 0 2px #38252a!important}
+#onlineLobby .online-board .sq.blackpiece{color:#211a29!important;-webkit-text-fill-color:#211a29!important;text-shadow:0 1px 0 #f2d99d,0 2px 3px #f2d99d,0 3px 5px #0009!important}
+#onlineLobby .online-board .sq.selected{box-shadow:inset 0 0 0 4px #68e0a7!important;filter:brightness(1.1)}#onlineLobby .online-board .sq.target:after{width:22%;height:22%;background:#17664ecc;box-shadow:0 0 0 2px #fff8}#onlineLobby .online-board .sq.capture:after{inset:3px;border:4px solid #17664ecc}
+#onlineLobby .online-game-status{margin-top:12px;padding:12px 14px;border-radius:12px;text-align:center;background:#121d20;color:#c8f0dc;border:1px solid #5caa9155;font-weight:800}
+#onlineLobby .online-lobby-heading-actions{display:flex;gap:8px;flex-wrap:wrap}#onlineLobby .online-lobby-heading-actions .btn{min-height:40px}
+@media(max-width:600px){#onlineRooms.screen,#onlineLobby.screen{padding:13px!important;border-radius:17px!important}#onlineLobby .online-game-area{padding:9px!important}#onlineLobby .online-board-frame{padding:4px}#onlineLobby .online-board .sq{font-size:clamp(24px,9vw,42px)!important}}
+@media(prefers-reduced-motion:reduce){#onlineRooms *,#onlineLobby *{scroll-behavior:auto!important;transition:none!important}}
+
 </style>
 </head>
 <body>
@@ -145,7 +179,7 @@
   <div class="menu-card" onclick="openSettings()"><div class="ico">⚙</div><div><h2>تنظیمات</h2><p>صدا و راهنمای حرکت</p></div><span class="card-arrow">←</span></div>
   <div class="menu-card" onclick="show('lessons')"><div class="ico">♜</div><div><h2>آموزش شطرنج</h2><p>یادگیری حرکت مهره‌ها</p></div><span class="card-arrow">←</span></div>
   <div class="menu-card" onclick="show('pieces')"><div class="ico">♛</div><div><h2>راهنمای مهره‌ها</h2><p>آشنایی با مهره‌های شطرنج</p></div><span class="card-arrow">←</span></div>
-  <div class="menu-card featured online-menu-card" onclick="openOnlineRooms()"><div class="ico">🌐</div><div><h2>بازی آنلاین</h2><p>ساخت اتاق، ورود به اتاق و گفت‌وگوی زنده</p></div><span class="card-arrow">←</span></div>
+  <div class="menu-card featured online-menu-card" onclick="openOnlineRooms()"><div class="ico">🌐</div><div><h2>بازی آنلاین</h2><p>ساخت اتاق، ورود به رقابت و بازی زنده دو نفره</p></div><span class="card-arrow">←</span></div>
   <div class="menu-card featured" onclick="openProfile()"><div class="ico">👤</div><div><h2>حساب کاربری من</h2><p>پروفایل، آمار و سوابق بازی</p></div><span class="card-arrow">←</span></div>
   <div class="menu-card" onclick="openLeague()"><div class="ico">🏆</div><div><h2>لیگ و رتبه‌بندی</h2><p>جدول امتیازها و بهترین بازیکنان</p></div><span class="card-arrow">←</span>
  </div>
@@ -295,34 +329,28 @@ async function ensureProfileRow(user,username='',displayName=''){
  try{return cleanProfile(await appwriteRequest(APPWRITE_ROWS,'POST',{rowId:user.$id,data:row}))}
  catch(e){if(e.code===409)return cleanProfile(await getProfileRow(user.$id));throw e}
 }
-/* امنیت نشست: در هر بار باز شدن سایت، نشست قبلی همین مرورگر بسته می‌شود.
-   بنابراین هیچ حسابی به‌صورت خودکار بازیابی نمی‌شود و ورود باید دستی باشد. */
-async function clearPreviousBrowserSession(){
+/* بازیابی نشست Appwrite: تا وقتی کاربر خودش خروج نزده، نشست مرورگر حفظ می‌شود.
+   با باز شدن دوباره سایت، حساب قبلی از کوکی امن Appwrite بازیابی می‌شود. */
+async function restoreBrowserSession(){
  cloudUser=null;cloudProfile=null;cloudReady=false;syncHeader();
  try{
-  await appwriteRequest('/account/sessions/current','DELETE');
+  cloudUser=await appwriteRequest('/account');
+  cloudProfile=await ensureProfileRow(cloudUser);
+  cloudReady=true;
+  syncHeader();
+  return true;
  }catch(e){
-  // نبودن نشست فعال طبیعی است؛ خطاهای شبکه/سرور را نادیده نمی‌گیریم.
-  if(e.code!==401&&e.code!==404){setAuthMessage('برای ایمنی، بررسی نشست قبلی انجام نشد. اتصال اینترنت را بررسی و صفحه را دوباره بارگذاری کن.',true);return false;}
- }
- try{
-  // تأیید می‌کنیم که نشست قبلی دیگر قابل استفاده نباشد.
-  await appwriteRequest('/account');
-  await appwriteRequest('/account/sessions/current','DELETE');
-  try{
-   await appwriteRequest('/account');
-   setAuthMessage('نشست قبلی هنوز فعال است. برای امنیت، ورود موقتاً متوقف شد؛ صفحه را دوباره بارگذاری کن.',true);
-   return false;
-  }catch(checkError){
-   if(checkError.code!==401&&checkError.code!==404)throw checkError;
+  cloudUser=null;cloudProfile=null;
+  if(e.code===401||e.code===404){
+   cloudReady=true;syncHeader();
+   return true; // کاربر مهمان است؛ می‌تواند وارد یا ثبت‌نام کند.
   }
- }catch(e){
-  if(e.code!==401&&e.code!==404){setAuthMessage('تأیید خروج قبلی انجام نشد. اتصال اینترنت را بررسی و صفحه را دوباره بارگذاری کن.',true);return false;}
+  cloudReady=false;syncHeader();
+  setAuthMessage('بازیابی حساب انجام نشد: '+(e.message||'اتصال به سرور را بررسی کن.'),true);
+  return false;
  }
- cloudReady=true;syncHeader();
- return true;
 }
-const authReady=clearPreviousBrowserSession();
+const authReady=restoreBrowserSession();
 async function refreshProfile(){if(!cloudUser)throw new Error('ابتدا وارد حساب شو.');cloudProfile=cleanProfile(await getProfileRow(cloudUser.$id));return cloudProfile}
 async function openProfile(){
  if(!activeUser()){show('auth');return}
@@ -337,7 +365,7 @@ async function listAllProfiles(){
  return rows.map(cleanProfile);
 }
 async function registerAccount(){
- if(!(await authReady)||!cloudReady){setAuthMessage('بررسی امنیتی نشست کامل نشده است. صفحه را دوباره بارگذاری کن.',true);return}
+ if(!(await authReady)||!cloudReady){setAuthMessage('اتصال به حساب آماده نیست. اتصال اینترنت را بررسی کن.',true);return}
  const display=(document.getElementById('authDisplay').value||'').trim();const email=(document.getElementById('authEmail').value||'').trim().toLowerCase();const username=(document.getElementById('authUsername').value||'').trim().toLowerCase();const password=document.getElementById('authPassword').value||'';
  if(display.length<2||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!/^[a-z0-9_]{3,18}$/.test(username)||password.length<8){setAuthMessage('نام نمایشی حداقل ۲ حرف، ایمیل معتبر، نام کاربری ۳ تا ۱۸ حرف انگلیسی و رمز حداقل ۸ کاراکتر وارد کن.',true);return}
  try{setAuthMessage('در حال بررسی نام کاربری و ساخت حساب روی سرور…');const all=await listAllProfiles();if(all.some(x=>x.username.toLowerCase()===username)){setAuthMessage('این نام کاربری قبلاً ثبت شده است؛ نام دیگری انتخاب کن.',true);return}
@@ -354,7 +382,7 @@ async function registerAccount(){
  }
 }
 async function loginAccount(){
- if(!(await authReady)||!cloudReady){setAuthMessage('بررسی امنیتی نشست کامل نشده است. صفحه را دوباره بارگذاری کن.',true);return}
+ if(!(await authReady)||!cloudReady){setAuthMessage('اتصال به حساب آماده نیست. اتصال اینترنت را بررسی کن.',true);return}
  const email=(document.getElementById('authEmail').value||'').trim().toLowerCase();const password=document.getElementById('authPassword').value||'';
  if(!email||password.length<1){setAuthMessage('برای ورود، ایمیل ثبت‌نام و رمز عبور را وارد کن.',true);return}
  try{setAuthMessage('در حال ورود به حساب ابری…');await appwriteRequest('/account/sessions/email','POST',{email,password});cloudUser=await appwriteRequest('/account');cloudProfile=await ensureProfileRow(cloudUser);syncHeader();await openProfile();
@@ -405,7 +433,13 @@ async function recordTimeoutLoss(){if(sessionFinalized||localTwoPlayer||!cloudUs
 function show(id){document.body.classList.toggle('local-mode',id==='game'&&localTwoPlayer);document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');if(id!=='game')clearInterval(clockInterval)}
 loadSettings();
 syncHeader();
-authReady.then(ok=>{syncHeader();if(!ok)show('auth');});
+authReady.then(ok=>{
+ syncHeader();
+ if(!ok){show('auth');return;}
+ if(activeUser()){
+  setAuthMessage('خوش برگشتی '+cloudProfile.displayName+'! حساب تو فعال است.');
+ }
+});
 if(document.getElementById('themeSetting')){document.getElementById('themeSetting').value=gameSettings.theme;document.getElementById('boardSetting').value=gameSettings.board;document.getElementById('soundSetting').checked=gameSettings.sound;document.getElementById('hintsSetting').checked=gameSettings.hints;document.getElementById('handSetting').value=gameSettings.hand;applySettings();}
 let clockInterval=null,remaining=300,clockStarted=false;
 function drawClock(){
@@ -611,7 +645,7 @@ async function enterRoom(room){
  }catch(e){onlineNotice('ورود به اتاق ناموفق بود: '+e.message,true)}
 }
 async function openOnlineLobby(room){
- currentOnlineRoom=room;onlineSelected=null;
+ currentOnlineRoom=room;onlineSelected=null;onlineLastFen=room.gameState||'';
  document.getElementById('onlineLobbyTitle').textContent=room.lobbyName||'اتاق شطرنج';
  const deleteBtn=document.getElementById('deleteOnlineRoomBtn');if(deleteBtn)deleteBtn.style.display=cloudUser&&room.ownerUserId===cloudUser.$id?'inline-flex':'none';
  updateOnlineLobbyInfo(room);show('onlineLobby');
@@ -620,7 +654,7 @@ async function openOnlineLobby(room){
  await window.ensureChessLib();
  onlineGame=new Chess();if(room.gameState){try{onlineGame.load(room.gameState)}catch(e){onlineGame=new Chess();lobbyNotice('وضعیت ذخیره‌شده بازی نامعتبر بود؛ صفحه از شروع بازی بارگذاری شد.',true)}}
  renderOnlineBoard();
- onlineCountdownTimer=setInterval(updateOnlineCountdown,150);updateOnlineCountdown();
+ onlineCountdownTimer=setInterval(updateOnlineCountdown,250);updateOnlineCountdown();
  onlineStatePoll=setInterval(async()=>{
   if(!currentOnlineRoom||!document.getElementById('onlineLobby')?.classList.contains('active'))return;
   try{
@@ -629,7 +663,7 @@ async function openOnlineLobby(room){
    if(fresh.gameState&&fresh.gameState!==onlineLastFen){onlineLastFen=fresh.gameState;const before=onlineGame?.fen();if(onlineGame&&before!==fresh.gameState){try{onlineGame.load(fresh.gameState);onlineSelected=null;renderOnlineBoard() }catch(e){lobbyNotice('دریافت وضعیت بازی ناموفق بود؛ منتظر همگام‌سازی بعدی هستیم.',true)}}}
    updateCountdownAndGameVisibility();
   }catch(e){/* اتصال در دور بعد دوباره بررسی می‌شود */}
- },900);
+ },1600);
 }
 function updateOnlineLobbyInfo(room){
  const guest=room.guestDisplayName||'در انتظار بازیکن دوم';
@@ -642,15 +676,22 @@ function updateOnlineLobbyInfo(room){
 function renderOnlineBoard(){
  const board=document.getElementById('onlineBoard');if(!board||!onlineGame)return;
  const isWhite=currentOnlineRoom&&cloudUser?.$id===currentOnlineRoom.ownerUserId;
- const files=isWhite?'abcdefgh':'hgfedcba',ranks=isWhite?'87654321':'12345678';board.innerHTML='';
+ const files=isWhite?'abcdefgh':'hgfedcba',ranks=isWhite?'87654321':'12345678';
+ // Calculate legal destinations once, not 64 times per render.
+ const legalDestinations=new Set();
+ if(onlineSelected){try{onlineGame.moves({square:onlineSelected,verbose:true}).forEach(m=>legalDestinations.add(m.to))}catch(e){}}
+ const fragment=document.createDocumentFragment();
  for(let ri=0;ri<8;ri++)for(let fi=0;fi<8;fi++){
-  const square=files[fi]+ranks[ri],piece=onlineGame.get(square),el=document.createElement('button');el.type='button';el.className='sq '+(((ri+fi)%2===0)?'light':'dark');el.dataset.square=square;el.setAttribute('aria-label',square);
+  const square=files[fi]+ranks[ri],piece=onlineGame.get(square),el=document.createElement('button');
+  el.type='button';el.className='sq '+(((ri+fi)%2===0)?'light':'dark');el.dataset.square=square;el.setAttribute('aria-label',square);
   if(onlineSelected===square)el.classList.add('selected');
-  if(onlineSelected){const legal=onlineGame.moves({square:onlineSelected,verbose:true});if(legal.some(m=>m.to===square))el.classList.add(piece?'capture':'target')}
-  if(piece){el.textContent=glyph[piece.color+piece.type];el.classList.add(piece.color==='w'?'whitepiece':'blackpiece')}
-  el.addEventListener('click',()=>tapOnlineSquare(square));board.appendChild(el);
+  if(legalDestinations.has(square))el.classList.add(piece?'capture':'target');
+  if(piece){el.textContent=glyph[piece.color+piece.type];el.classList.add(piece.color==='w'?'whitepiece':'blackpiece');el.dataset.pieceColor=piece.color}
+  el.addEventListener('click',()=>tapOnlineSquare(square));fragment.appendChild(el);
  }
- const status=document.getElementById('onlineGameStatus');if(status){const turn=onlineGame.turn()==='w'?'سفید':'سیاه';status.textContent=onlineGame.game_over()?(onlineGame.in_checkmate()?'کیش و مات!':'بازی مساوی شد.'):'نوبت '+turn+(onlineGame.in_check()?' · کیش':'')+(onlineGame.turn()===(currentOnlineRoom?.ownerUserId===cloudUser?.$id?'w':'b')?' · نوبت شما':' · منتظر حرکت حریف');}
+ board.replaceChildren(fragment);
+ const status=document.getElementById('onlineGameStatus');
+ if(status){const turn=onlineGame.turn()==='w'?'سفید':'سیاه';status.textContent=onlineGame.game_over()?(onlineGame.in_checkmate()?'کیش و مات!':'بازی مساوی شد.'):'نوبت '+turn+(onlineGame.in_check()?' · کیش':'')+(onlineGame.turn()===(currentOnlineRoom?.ownerUserId===cloudUser?.$id?'w':'b')?' · نوبت شما':' · منتظر حرکت حریف')}
 }
 async function tapOnlineSquare(square){
  if(!currentOnlineRoom||!onlineGame||onlineMoveBusy||!currentOnlineRoom.guestUserId)return;
