@@ -317,6 +317,23 @@ header{gap:8px}header>div:first-child{min-width:0}
 @media(max-width:560px){.form-grid{grid-template-columns:1fr}.form-field.full{grid-column:auto}.account-chip{padding:5px 8px}.header-actions .btn{font-size:11px;padding:8px}}
 
 
+
+/* Online chess: responsive board, full-screen chat drawer and message toast */
+.online-lobby-screen{position:relative;overflow:hidden;background:linear-gradient(145deg,#0d2b40,#10243a 65%,#241c31)!important;border:1px solid #e8bd6377!important;color:#f7e8c6!important}
+.online-lobby-screen h2{color:#ffe2a0!important}.online-lobby-screen p{color:#d6c7a8}
+.online-game-area{max-width:620px;margin:18px auto 12px;padding:12px;border:1px solid #e8bd6366;border-radius:22px;background:linear-gradient(145deg,#173b50,#0a1d30);box-shadow:0 18px 44px #0006}
+.online-board-frame{padding:7px;border-radius:15px;background:linear-gradient(135deg,#f2d18a,#79502c,#f2d18a);box-shadow:0 12px 28px #0008}
+.online-board{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(8,1fr);border:3px solid #4a2e1a;border-radius:5px;overflow:hidden;touch-action:manipulation}
+.online-board .sq{min-width:0;min-height:0;display:grid;place-items:center;font-size:clamp(24px,7.8vw,58px);cursor:pointer;user-select:none;position:relative}
+.online-board .sq.light{background:#f0d9ac}.online-board .sq.dark{background:#855536}
+.online-board .sq.selected{box-shadow:inset 0 0 0 4px #f6c95f}.online-board .sq.target:after,.online-board .sq.capture:after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:#246d55bb;pointer-events:none}.online-board .sq.capture:after{width:84%;height:84%;background:transparent;border:4px solid #b73542}
+.online-player-tag{padding:10px 13px;margin:0 0 9px;border-radius:12px;background:#ffffff12;color:#f9e6bf;font-weight:800}.online-player-tag.self{margin:9px 0 0;background:#ffffff18}.online-game-status{margin-top:12px;padding:10px;border-radius:12px;text-align:center;background:#e8bd6322;color:#ffe2a0;font-weight:700}
+.online-chat-open{position:fixed;right:16px;bottom:22px;z-index:1000;border:1px solid #ffe6a0;background:linear-gradient(135deg,#e8bd63,#a66d37);color:#25180c;border-radius:999px;padding:13px 19px;font-weight:900;box-shadow:0 8px 26px #0008;cursor:pointer}
+.online-chat-panel{position:fixed;inset:0;z-index:10010;display:flex;flex-direction:column;background:linear-gradient(145deg,#0b2638,#17172b 75%,#24162a);padding:calc(14px + env(safe-area-inset-top)) 14px calc(76px + env(safe-area-inset-bottom));transform:translateY(105%);visibility:hidden;transition:transform .28s ease,visibility .28s;}
+.online-chat-panel.open{transform:translateY(0);visibility:visible}.online-chat-panel .online-chat-head{flex:none;padding:16px;border:1px solid #e8bd6355;border-radius:15px;background:#ffffff0c}.online-chat-panel .online-chat-messages{height:auto;max-height:none;flex:1;margin:12px 0;border:1px solid #e8bd6333;border-radius:15px;background:#ffffff08}.online-chat-panel .online-chat-form{flex:none;border:1px solid #e8bd6355;border-radius:15px;background:#ffffff0c}.online-chat-panel input{background:#fff;color:#21180f;border:0;border-radius:10px;padding:12px;font:inherit}.online-chat-close{position:absolute;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:64px;height:48px;border-radius:16px;border:1px solid #ffe6a0;background:#d8aa58;color:#24180f;font-size:35px;font-weight:900;line-height:1;cursor:pointer}
+.online-chat-toast{position:sticky;top:8px;z-index:30;display:none;margin:8px auto;max-width:620px;padding:12px 16px;border:1px solid #f2d38a;border-radius:15px;background:#102d3eee;color:#fff0c8;box-shadow:0 8px 28px #0008;font-weight:800;text-align:center;overflow-wrap:anywhere}.online-chat-toast.show{display:block;animation:toastPop .25s ease}@keyframes toastPop{from{transform:translateY(-12px);opacity:0}to{transform:translateY(0);opacity:1}}
+@media(max-width:520px){.online-game-area{padding:8px;margin-inline:-3px}.online-chat-open{right:12px;bottom:14px}.online-board .sq{font-size:clamp(23px,9vw,38px)}}
+
 /* Online rooms */
 .online-menu-card{border-color:#e7b85b99;background:linear-gradient(120deg,#493047,#211d30 70%)}
 .online-create-box,.online-join-code{margin-top:14px;padding:16px;border:1px solid #e7b85b55;border-radius:17px;background:#100f1966}
@@ -337,6 +354,11 @@ header{gap:8px}header>div:first-child{min-width:0}
 .online-empty{padding:22px;text-align:center;color:var(--muted);border:1px dashed #e7b85b55;border-radius:15px;line-height:1.9}
 .online-join-code input{width:100%;min-width:0}
 .online-lobby-info{padding:13px;border-radius:14px;background:#ffffff0a;color:#e8dce9;line-height:2}
+.online-countdown-overlay{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:#080711d9;backdrop-filter:blur(7px);opacity:0;visibility:hidden;transition:opacity .18s ease,visibility .18s ease;pointer-events:none}
+.online-countdown-overlay.show{opacity:1;visibility:visible}
+.online-countdown-number{width:min(58vw,280px);height:min(58vw,280px);display:grid;place-items:center;border:5px solid #e7b85b;border-radius:50%;background:radial-gradient(circle,#51304b 0%,#211827 72%);box-shadow:0 0 70px #e7b85b55;color:#ffe6a6;font-size:clamp(100px,24vw,190px);font-weight:900;line-height:1;text-shadow:0 8px 28px #0009}
+.online-delete-btn{background:linear-gradient(135deg,#b52b3d,#7c1728)!important;border-color:#ff8795!important;color:#fff!important}
+.online-lobby-heading-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .online-chat-wrap{margin-top:18px;border:1px solid #e7b85b55;border-radius:17px;overflow:hidden;background:#100f1966}
 .online-chat-head{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid #e7b85b33}
 .online-chat-head h3{margin:0}
@@ -388,17 +410,27 @@ header{gap:8px}header>div:first-child{min-width:0}
  <div class="online-join-code"><label for="onlineRoomCode">ورود با کد اتاق خصوصی</label><div class="action-row"><input id="onlineRoomCode" placeholder="کد اتاق را وارد کن"><button class="btn secondary" onclick="joinByRoomCode()">ورود با کد</button></div></div>
 </section>
 
-<section id="onlineLobby" class="screen panel">
- <div class="screen-heading"><h2 id="onlineLobbyTitle">اتاق شطرنج</h2><button class="btn secondary" onclick="leaveOnlineLobby()">خروج از اتاق</button></div>
+<section id="onlineLobby" class="screen panel online-lobby-screen">
+ <div class="screen-heading"><h2 id="onlineLobbyTitle">اتاق شطرنج</h2><div class="online-lobby-heading-actions"><button id="deleteOnlineRoomBtn" class="btn online-delete-btn" style="display:none" onclick="deleteOnlineRoom()">حذف اتاق</button><button class="btn secondary" onclick="leaveOnlineLobby()">خروج از اتاق</button></div></div>
  <div id="onlineLobbyInfo" class="online-lobby-info"></div>
- <div class="online-chat-wrap">
+ <div id="onlineChatToast" class="online-chat-toast" aria-live="polite"></div>
+ <div id="onlineGameArea" class="online-game-area">
+  <div class="online-player-tag" id="onlineOpponentTag">♚ بازیکن حریف</div>
+  <div class="online-board-frame"><div id="onlineBoard" class="board online-board" aria-label="صفحه شطرنج آنلاین"></div></div>
+  <div class="online-player-tag self" id="onlineSelfTag">♔ بازیکن شما</div>
+  <div id="onlineGameStatus" class="online-game-status">منتظر ورود بازیکن دوم هستیم…</div>
+ </div>
+ <button id="onlineChatOpen" class="online-chat-open" onclick="toggleOnlineChat(true)" aria-label="باز کردن چت">💬 چت</button>
+ <div id="onlineChatPanel" class="online-chat-panel" aria-hidden="true">
   <div class="online-chat-head"><h3>💬 گفت‌وگوی دو بازیکن</h3><span>خصوصی</span></div>
   <div id="onlineChatMessages" class="online-chat-messages"><div class="online-empty">هنوز پیامی ارسال نشده است.</div></div>
   <form class="online-chat-form" onsubmit="sendOnlineMessage(event)"><input id="onlineChatInput" maxlength="500" placeholder="پیامت را بنویس…" autocomplete="off"><button class="btn" type="submit">ارسال</button></form>
+  <button class="online-chat-close" onclick="toggleOnlineChat(false)" aria-label="بستن چت">⌄</button>
  </div>
  <p id="onlineLobbyNotice" class="notice" aria-live="polite"></p>
- <p class="online-next-note">اتاق و چت آنلاین در این مرحله آماده می‌شوند؛ همگام‌سازی حرکت مهره‌ها روی صفحه شطرنج، مرحله بعدی اتصال بازی آنلاین است.</p>
 </section>
+
+<div id="onlineCountdownOverlay" class="online-countdown-overlay" aria-live="assertive" aria-atomic="true"><div id="onlineCountdownNumber" class="online-countdown-number">۳</div></div>
 
 <section id="auth" class="screen panel">
  <div class="screen-heading"><h2>👤 ورود به شطرنج‌یار</h2><button class="btn secondary" onclick="show('home')">بازگشت</button></div>
@@ -717,7 +749,8 @@ function robotMove(){
    Appwrite database and table IDs are configured from the user's Appwrite dashboard. */
 const APPWRITE_MESSAGES_TABLE='messages';
 const APPWRITE_MESSAGES_ROWS=`/tablesdb/${APPWRITE_DATABASE}/tables/${APPWRITE_MESSAGES_TABLE}/rows`;
-let currentOnlineRoom=null, onlineRoomPoll=null, onlineChatPoll=null, lastOnlineMessageIds=new Set();
+let currentOnlineRoom=null, onlineRoomPoll=null, onlineChatPoll=null, onlineStatePoll=null, onlineCountdownTimer=null, lastOnlineMessageIds=new Set();
+let onlineGame=null, onlineSelected=null, onlineLastFen='', onlineMoveBusy=false, onlineLastToastId='';
 function onlineNotice(message,error=false){const el=document.getElementById('onlineRoomNotice');if(el){el.textContent=message;el.classList.toggle('danger-note',error)}}
 function lobbyNotice(message,error=false){const el=document.getElementById('onlineLobbyNotice');if(el){el.textContent=message;el.classList.toggle('danger-note',error)}}
 function roomRowsUrl(table=APPWRITE_LOBBIES_TABLE){return `/tablesdb/${APPWRITE_DATABASE}/tables/${table}/rows`}
@@ -737,7 +770,7 @@ function onlineRoomCard(room){
  const id=room.$id, full=!!room.guestUserId, mine=cloudUser&&room.ownerUserId===cloudUser.$id;
  const status=full?'تکمیل ظرفیت':(room.status==='closed'?'بسته':'منتظر بازیکن دوم');
  const privateRoom=room.visibility==='private';
- const safeName=escapeHtml(room.lobbyName||'اتاق بدون نام');
+ const safeName=escapeHtml(room.lobbyName||room.roomName||'اتاق بدون نام');
  const owner=escapeHtml(room.ownerDisplayName||'بازیکن');
  const joinButton=full?'<button class="btn secondary" disabled>ظرفیت تکمیل است</button>':`<button class="btn" onclick="joinOnlineRoom('${id}')">${mine?'مشاهده اتاق':'ورود به این اتاق'}</button>`;
  return `<article class="online-room-card"><div class="online-room-top"><strong>${safeName}</strong><span class="online-status ${full?'full':''}">${status}</span></div><div class="online-room-meta"><span>سازنده: ${owner}</span><span>بازیکنان: ${full?'۲':'۱'} / ۲</span><span>${privateRoom?'🔒 رمزدار':'🌐 عمومی'}</span><span>کد: ${escapeHtml(id)}</span></div><div class="online-room-actions">${joinButton}</div></article>`;
@@ -769,9 +802,10 @@ async function createOnlineRoom(){
  if(visibility==='private'&&!password){onlineNotice('برای اتاق خصوصی باید رمز تعیین کنی.',true);return}
  try{
   onlineNotice('در حال ساخت اتاق روی سرور…');
+  if(!(await window.ensureChessLib()))throw new Error('کتابخانه شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کن.');
   const passwordHash=await hashRoomPassword(password);
-  const row={ownerUserId:cloudUser.$id,ownerDisplayName:cloudProfile.displayName,guestUserId:'',guestDisplayName:'',lobbyName:roomName,visibility,passwordHash,status:'waiting',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
-  const permissions=[`read("any")`,`update("user:${cloudUser.$id}")`];
+  const row={ownerUserId:cloudUser.$id,ownerDisplayName:cloudProfile.displayName,guestUserId:'',guestDisplayName:'',lobbyName:roomName,visibility,passwordHash,status:'waiting',gameState:new Chess().fen(),currentTurn:'w',moveCount:0,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
+  const permissions=[`read("any")`,`update("user:${cloudUser.$id}")`,`delete("user:${cloudUser.$id}")`];
   const created=await appwriteRequest(roomRowsUrl(),'POST',{rowId:'unique()',data:row,permissions});
   document.getElementById('onlineRoomName').value='';document.getElementById('onlineRoomPassword').value='';
   onlineNotice('اتاق ساخته شد. کد اتاق: '+created.$id);
@@ -799,7 +833,7 @@ async function enterRoom(room){
   // The guest seat is represented by a single guestUserId field; verify after update
   // so simultaneous join attempts cannot both remain members.
   const updated=await appwriteRequest(roomRowsUrl()+'/'+encodeURIComponent(room.$id),'PATCH',{
-   data:{guestUserId:cloudUser.$id,guestDisplayName:cloudProfile.displayName,status:'playing',updatedAt:new Date().toISOString()}
+   data:{guestUserId:cloudUser.$id,guestDisplayName:cloudProfile.displayName,status:'playing',startedAt:new Date().toISOString(),updatedAt:new Date().toISOString()}
   });
   const verify=await appwriteRequest(roomRowsUrl()+'/'+encodeURIComponent(room.$id));
   if(verify.guestUserId!==cloudUser.$id){throw new Error('این اتاق هم‌زمان توسط بازیکن دیگری پر شد.')}
@@ -808,27 +842,126 @@ async function enterRoom(room){
  }catch(e){onlineNotice('ورود به اتاق ناموفق بود: '+e.message,true)}
 }
 async function openOnlineLobby(room){
- currentOnlineRoom=room;lastOnlineMessageIds=new Set();
+ currentOnlineRoom=room;lastOnlineMessageIds=new Set();onlineSelected=null;onlineLastToastId='';
  document.getElementById('onlineLobbyTitle').textContent=room.lobbyName||'اتاق شطرنج';
+ const deleteBtn=document.getElementById('deleteOnlineRoomBtn');if(deleteBtn)deleteBtn.style.display=cloudUser&&room.ownerUserId===cloudUser.$id?'inline-flex':'none';
+ updateOnlineLobbyInfo(room);show('onlineLobby');toggleOnlineChat(false);
+ lobbyNotice(room.guestUserId?'در حال آماده‌سازی بازی…':'منتظر ورود بازیکن دوم هستیم.');
+ if(onlineChatPoll)clearInterval(onlineChatPoll);if(onlineStatePoll)clearInterval(onlineStatePoll);if(onlineCountdownTimer)clearInterval(onlineCountdownTimer);
+ await window.ensureChessLib();
+ onlineGame=new Chess();if(room.gameState){try{onlineGame.load(room.gameState)}catch(e){onlineGame=new Chess();lobbyNotice('وضعیت ذخیره‌شده بازی نامعتبر بود؛ صفحه از شروع بازی بارگذاری شد.',true)}}
+ renderOnlineBoard();await refreshOnlineChat();
+ onlineChatPoll=setInterval(()=>{if(currentOnlineRoom&&document.getElementById('onlineLobby')?.classList.contains('active'))refreshOnlineChat(true)},1800);
+ onlineCountdownTimer=setInterval(updateOnlineCountdown,150);updateOnlineCountdown();
+ onlineStatePoll=setInterval(async()=>{
+  if(!currentOnlineRoom||!document.getElementById('onlineLobby')?.classList.contains('active'))return;
+  try{
+   const fresh=await appwriteRequest(roomRowsUrl()+'/'+encodeURIComponent(currentOnlineRoom.$id));if(!currentOnlineRoom||fresh.$id!==currentOnlineRoom.$id)return;
+   currentOnlineRoom=fresh;updateOnlineLobbyInfo(fresh);
+   if(fresh.guestUserId&&fresh.ownerUserId===cloudUser.$id)await grantGuestMovePermission(fresh);
+   if(fresh.gameState&&fresh.gameState!==onlineLastFen){onlineLastFen=fresh.gameState;const before=onlineGame?.fen();if(onlineGame&&before!==fresh.gameState){try{onlineGame.load(fresh.gameState);onlineSelected=null;renderOnlineBoard() }catch(e){lobbyNotice('دریافت وضعیت بازی ناموفق بود؛ منتظر همگام‌سازی بعدی هستیم.',true)}}}
+   updateCountdownAndGameVisibility();
+  }catch(e){/* اتصال در دور بعد دوباره بررسی می‌شود */}
+ },900);
+}
+function updateOnlineLobbyInfo(room){
  const guest=room.guestDisplayName||'در انتظار بازیکن دوم';
- document.getElementById('onlineLobbyInfo').innerHTML=`سازنده: <b>${escapeHtml(room.ownerDisplayName||'بازیکن')}</b><br>بازیکن دوم: <b>${escapeHtml(guest)}</b><br>ظرفیت: <b>${room.guestUserId?'۲ از ۲':'۱ از ۲'}</b><br>کد اتاق: <b>${escapeHtml(room.$id)}</b>`;
- show('onlineLobby');lobbyNotice(room.guestUserId?'هر دو بازیکن وارد اتاق شده‌اند.':'منتظر ورود بازیکن دوم هستیم.');
- await refreshOnlineChat();
- if(onlineChatPoll)clearInterval(onlineChatPoll);
- onlineChatPoll=setInterval(()=>{if(currentOnlineRoom&&document.getElementById('onlineLobby')?.classList.contains('active'))refreshOnlineChat(true)},3000);
+ document.getElementById('onlineLobbyInfo').innerHTML=`سازنده: <b>${escapeHtml(room.ownerDisplayName||'بازیکن')}</b> · بازیکن سفید<br>بازیکن دوم: <b>${escapeHtml(guest)}</b> · بازیکن سیاه<br>ظرفیت: <b>${room.guestUserId?'۲ از ۲':'۱ از ۲'}</b> · کد اتاق: <b>${escapeHtml(room.$id)}</b>`;
+ document.getElementById('onlineOpponentTag').textContent='♚ '+escapeHtml(cloudUser?.$id===room.ownerUserId?(room.guestDisplayName||'بازیکن سیاه'):room.ownerDisplayName||'بازیکن سفید');
+ document.getElementById('onlineSelfTag').textContent=(cloudUser?.$id===room.ownerUserId?'♔ ':'♚ ')+(cloudProfile?.displayName||'شما');
+}
+async function grantGuestMovePermission(room){
+ if(!room.guestUserId||room._guestUpdateGranted===room.guestUserId)return;
+ try{
+  const permissions=[`read("any")`,`update("user:${room.ownerUserId}")`,`delete("user:${room.ownerUserId}")`,`update("user:${room.guestUserId}")`];
+  await appwriteRequest(roomRowsUrl()+'/'+encodeURIComponent(room.$id),'PATCH',{permissions});
+  window._onlineGuestGranted=room.guestUserId;
+ }catch(e){/* اگر سطح جدول اجازه ندهد، پیام خطای واقعی هنگام حرکت نمایش داده می‌شود */}
+}
+function renderOnlineBoard(){
+ const board=document.getElementById('onlineBoard');if(!board||!onlineGame)return;
+ const isWhite=currentOnlineRoom&&cloudUser?.$id===currentOnlineRoom.ownerUserId;
+ const files=isWhite?'abcdefgh':'hgfedcba',ranks=isWhite?'87654321':'12345678';board.innerHTML='';
+ for(let ri=0;ri<8;ri++)for(let fi=0;fi<8;fi++){
+  const square=files[fi]+ranks[ri],piece=onlineGame.get(square),el=document.createElement('button');el.type='button';el.className='sq '+(((ri+fi)%2===0)?'light':'dark');el.dataset.square=square;el.setAttribute('aria-label',square);
+  if(onlineSelected===square)el.classList.add('selected');
+  if(onlineSelected){const legal=onlineGame.moves({square:onlineSelected,verbose:true});if(legal.some(m=>m.to===square))el.classList.add(piece?'capture':'target')}
+  if(piece){el.textContent=glyph[piece.color+piece.type];el.classList.add(piece.color==='w'?'whitepiece':'blackpiece')}
+  el.addEventListener('click',()=>tapOnlineSquare(square));board.appendChild(el);
+ }
+ const status=document.getElementById('onlineGameStatus');if(status){const turn=onlineGame.turn()==='w'?'سفید':'سیاه';status.textContent=onlineGame.game_over()?(onlineGame.in_checkmate()?'کیش و مات!':'بازی مساوی شد.'):'نوبت '+turn+(onlineGame.in_check()?' · کیش':'')+(onlineGame.turn()===(currentOnlineRoom?.ownerUserId===cloudUser?.$id?'w':'b')?' · نوبت شما':' · منتظر حرکت حریف');}
+}
+async function tapOnlineSquare(square){
+ if(!currentOnlineRoom||!onlineGame||onlineMoveBusy||!currentOnlineRoom.guestUserId)return;
+ const startedAt=Date.parse(currentOnlineRoom.startedAt||'');if(!Number.isFinite(startedAt)||Date.now()-startedAt<5000)return;
+ const myColor=cloudUser.$id===currentOnlineRoom.ownerUserId?'w':cloudUser.$id===currentOnlineRoom.guestUserId?'b':null;
+ if(!myColor){lobbyNotice('فقط بازیکنان همین اتاق می‌توانند حرکت کنند.',true);return}
+ if(onlineGame.turn()!==myColor){return}
+ const piece=onlineGame.get(square);
+ if(onlineSelected){
+  let move=null;try{move=onlineGame.move({from:onlineSelected,to:square,promotion:'q'})}catch(e){}
+  if(move){onlineSelected=null;renderOnlineBoard();await saveOnlineMove();return}
+ }
+ onlineSelected=piece&&piece.color===myColor?square:null;renderOnlineBoard();
+}
+async function saveOnlineMove(){
+ if(!currentOnlineRoom||!onlineGame)return;onlineMoveBusy=true;
+ try{
+  const fen=onlineGame.fen();
+  const updated=await appwriteRequest(roomRowsUrl()+'/'+encodeURIComponent(currentOnlineRoom.$id),'PATCH',{data:{gameState:fen,currentTurn:onlineGame.turn(),moveCount:onlineGame.history().length,updatedAt:new Date().toISOString()}});
+  currentOnlineRoom={...currentOnlineRoom,...updated};onlineLastFen=fen;renderOnlineBoard();
+ }catch(e){
+  try{const fresh=await appwriteRequest(roomRowsUrl()+'/'+encodeURIComponent(currentOnlineRoom.$id));if(fresh.gameState){onlineGame.load(fresh.gameState);currentOnlineRoom=fresh;renderOnlineBoard()}}catch(_){}
+  lobbyNotice('ذخیره حرکت ناموفق بود: '+e.message+' (مجوز Update جدول lobbies را بررسی کن.)',true);
+ }finally{onlineMoveBusy=false}
+}
+function updateCountdownAndGameVisibility(){
+ const room=currentOnlineRoom,started=room?.startedAt?Date.parse(room.startedAt):NaN;
+ const ready=!!(room?.guestUserId&&Number.isFinite(started)&&Date.now()-started>=5000);
+ const area=document.getElementById('onlineGameArea');if(area){area.style.opacity=ready?'1':'.45';area.style.pointerEvents=ready?'auto':'none';}
+ const status=document.getElementById('onlineGameStatus');if(status&&!ready)status.textContent=room?.guestUserId?'بازی تا پایان شمارش معکوس شروع می‌شود…':'منتظر ورود بازیکن دوم هستیم…';
+}
+
+function updateOnlineCountdown(){
+ const overlay=document.getElementById('onlineCountdownOverlay'),number=document.getElementById('onlineCountdownNumber');if(!overlay||!number)return;
+ const room=currentOnlineRoom,started=room&&room.startedAt?Date.parse(room.startedAt):NaN;
+ if(!room||!room.guestUserId||!Number.isFinite(started)){overlay.classList.remove('show');updateCountdownAndGameVisibility();return}
+ const elapsed=Date.now()-started;
+ if(elapsed<2000||elapsed>=5000){overlay.classList.remove('show');updateCountdownAndGameVisibility();return}
+ const value=3-Math.floor((elapsed-2000)/1000),faDigits=['۰','۱','۲','۳'];number.textContent=faDigits[Math.max(1,Math.min(3,value))];overlay.classList.add('show');updateCountdownAndGameVisibility();
+}
+
+async function deleteOnlineRoom(){
+ if(!currentOnlineRoom||!activeUser())return;
+ if(currentOnlineRoom.ownerUserId!==cloudUser.$id){lobbyNotice('فقط سازنده اتاق می‌تواند آن را حذف کند.',true);return}
+ if(!confirm('مطمئنی می‌خواهی این اتاق را برای همه حذف کنی؟'))return;
+ const room=currentOnlineRoom,id=room.$id;
+ try{
+  lobbyNotice('در حال حذف اتاق…');
+  // Grant the owner an explicit delete permission as well, including for rooms created before this update.
+  const permissions=[`read("any")`,`update("user:${cloudUser.$id}")`,`delete("user:${cloudUser.$id}")`];
+  await appwriteRequest(roomRowsUrl()+'/'+encodeURIComponent(id),'PATCH',{permissions});
+  await appwriteRequest(roomRowsUrl()+'/'+encodeURIComponent(id),'DELETE');
+  if(onlineChatPoll)clearInterval(onlineChatPoll);if(onlineStatePoll)clearInterval(onlineStatePoll);if(onlineCountdownTimer)clearInterval(onlineCountdownTimer);
+  onlineChatPoll=null;onlineStatePoll=null;onlineCountdownTimer=null;currentOnlineRoom=null;onlineGame=null;
+  document.getElementById('onlineCountdownOverlay')?.classList.remove('show');
+  show('onlineRooms');await refreshOnlineRooms();onlineNotice('اتاق با موفقیت حذف شد.');
+ }catch(e){lobbyNotice('حذف اتاق انجام نشد: '+e.message,true)}
 }
 async function refreshOnlineChat(silent=false){
  if(!currentOnlineRoom||!APPWRITE_MESSAGES_TABLE)return;
  try{
-  const qs=makeQueries([{method:'equal',attribute:'roomId',values:[currentOnlineRoom.$id]},{method:'limit',values:[100]},{method:'orderAsc',attribute:'createdAt'}]);
+  const qs=makeQueries([{method:'equal',attribute:'lobbyId',values:[currentOnlineRoom.$id]},{method:'limit',values:[100]},{method:'orderAsc',attribute:'createdAt'}]);
   const result=await appwriteRequest(APPWRITE_MESSAGES_ROWS+'?'+qs);
   const rows=result.rows||[];const box=document.getElementById('onlineChatMessages');
   if(!rows.length){box.innerHTML='<div class="online-empty">هنوز پیامی ارسال نشده است.</div>';return}
   rows.forEach(r=>lastOnlineMessageIds.add(r.$id));
   box.innerHTML=rows.map(r=>`<div class="online-chat-message ${r.senderUserId===cloudUser.$id?'mine':''}"><small>${escapeHtml(r.senderName||'بازیکن')} · ${new Date(r.createdAt||Date.now()).toLocaleTimeString('fa-IR',{hour:'2-digit',minute:'2-digit'})}</small>${escapeHtml(r.body||'')}</div>`).join('');
-  box.scrollTop=box.scrollHeight;
+  box.scrollTop=box.scrollHeight;const newest=rows[rows.length-1];if(newest&&newest.senderUserId!==cloudUser.$id&&newest.$id!==onlineLastToastId){onlineLastToastId=newest.$id;showOnlineToast(newest.senderName||'حریف',newest.body||'');}
  }catch(e){if(!silent)lobbyNotice('دریافت پیام‌ها انجام نشد: '+e.message,true)}
 }
+function toggleOnlineChat(open){const panel=document.getElementById('onlineChatPanel');if(!panel)return;panel.classList.toggle('open',!!open);panel.setAttribute('aria-hidden',open?'false':'true');document.getElementById('onlineChatOpen').style.display=open?'none':'inline-flex';if(open)setTimeout(()=>document.getElementById('onlineChatInput')?.focus(),250)}
+function showOnlineToast(sender,message){const el=document.getElementById('onlineChatToast');if(!el)return;el.textContent='💬 '+sender+': '+message;el.classList.add('show');clearTimeout(showOnlineToast.timer);showOnlineToast.timer=setTimeout(()=>el.classList.remove('show'),4500)}
 async function sendOnlineMessage(event){
  event.preventDefault();
  if(!currentOnlineRoom||!activeUser())return;
@@ -837,7 +970,7 @@ async function sendOnlineMessage(event){
  const isMember=currentOnlineRoom.ownerUserId===cloudUser.$id||currentOnlineRoom.guestUserId===cloudUser.$id;
  if(!isMember){lobbyNotice('فقط دو بازیکن عضو اتاق می‌توانند پیام بدهند.',true);return}
  try{
-  const row={roomId:currentOnlineRoom.$id,senderUserId:cloudUser.$id,senderName:cloudProfile.displayName,body,createdAt:new Date().toISOString()};
+  const row={lobbyId:currentOnlineRoom.$id,senderUserId:cloudUser.$id,senderName:cloudProfile.displayName,body,createdAt:new Date().toISOString()};
   const permissions=[`read("user:${currentOnlineRoom.ownerUserId}")`];
   if(currentOnlineRoom.guestUserId)permissions.push(`read("user:${currentOnlineRoom.guestUserId}")`);
   await appwriteRequest(APPWRITE_MESSAGES_ROWS,'POST',{rowId:'unique()',data:row,permissions});
@@ -845,7 +978,7 @@ async function sendOnlineMessage(event){
  }catch(e){lobbyNotice('ارسال پیام ناموفق بود: '+e.message,true)}
 }
 async function leaveOnlineLobby(){
- if(onlineChatPoll)clearInterval(onlineChatPoll);onlineChatPoll=null;currentOnlineRoom=null;
+ if(onlineChatPoll)clearInterval(onlineChatPoll);if(onlineStatePoll)clearInterval(onlineStatePoll);if(onlineCountdownTimer)clearInterval(onlineCountdownTimer);onlineChatPoll=null;onlineStatePoll=null;onlineCountdownTimer=null;currentOnlineRoom=null;onlineGame=null;onlineGame=null;document.getElementById('onlineCountdownOverlay')?.classList.remove('show');toggleOnlineChat(false);
  show('onlineRooms');await refreshOnlineRooms();
 }
 
