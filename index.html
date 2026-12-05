@@ -484,9 +484,9 @@ function playMoveSound(){if(!gameSettings.sound)return;try{const C=window.AudioC
 /* Account and league layer — Appwrite Cloud (no local account database) */
 const APPWRITE_ENDPOINT='https://fra.cloud.appwrite.io/v1';
 const APPWRITE_PROJECT='6b1032990009cd5cf297';
-const APPWRITE_DATABASE='6b1033a30025131cee53';
-const APPWRITE_USERS_TABLE='SET_USERS_TABLE_ID_AFTER_CONFIRMATION';
-const APPWRITE_LOBBIES_TABLE='6b1033c20030033b2e37';
+const APPWRITE_DATABASE='6b13d9650000d945fc10';
+const APPWRITE_USERS_TABLE='users';
+const APPWRITE_LOBBIES_TABLE='lobbies';
 const APPWRITE_ROWS=`/tablesdb/${APPWRITE_DATABASE}/tables/${APPWRITE_USERS_TABLE}/rows`;
 let cloudUser=null, cloudProfile=null, cloudReady=false, sessionFinalized=false;
 async function appwriteRequest(path,method='GET',body){
@@ -713,10 +713,8 @@ function robotMove(){
 
 
 /* ===== Shatranj-yar online rooms and private chat =====
-   Required Appwrite tables are configured after the GitHub upload.
-   Lobbies uses APPWRITE_LOBBIES_TABLE. The profile/users table ID is kept separate. Set the messages table ID
-   after creating the messages table in Appwrite. */
-const APPWRITE_MESSAGES_TABLE='SET_MESSAGES_TABLE_ID_AFTER_CREATION';
+   Appwrite database and table IDs are configured from the user's Appwrite dashboard. */
+const APPWRITE_MESSAGES_TABLE='messages';
 const APPWRITE_MESSAGES_ROWS=`/tablesdb/${APPWRITE_DATABASE}/tables/${APPWRITE_MESSAGES_TABLE}/rows`;
 let currentOnlineRoom=null, onlineRoomPoll=null, onlineChatPoll=null, lastOnlineMessageIds=new Set();
 function onlineNotice(message,error=false){const el=document.getElementById('onlineRoomNotice');if(el){el.textContent=message;el.classList.toggle('danger-note',error)}}
@@ -819,7 +817,7 @@ async function openOnlineLobby(room){
  onlineChatPoll=setInterval(()=>{if(currentOnlineRoom&&document.getElementById('onlineLobby')?.classList.contains('active'))refreshOnlineChat(true)},3000);
 }
 async function refreshOnlineChat(silent=false){
- if(!currentOnlineRoom||APPWRITE_MESSAGES_TABLE==='SET_MESSAGES_TABLE_ID_AFTER_CREATION')return;
+ if(!currentOnlineRoom||!APPWRITE_MESSAGES_TABLE)return;
  try{
   const qs=makeQueries([{method:'equal',attribute:'roomId',values:[currentOnlineRoom.$id]},{method:'limit',values:[100]},{method:'orderAsc',attribute:'createdAt'}]);
   const result=await appwriteRequest(APPWRITE_MESSAGES_ROWS+'?'+qs);
@@ -834,7 +832,7 @@ async function sendOnlineMessage(event){
  event.preventDefault();
  if(!currentOnlineRoom||!activeUser())return;
  const input=document.getElementById('onlineChatInput'),body=(input.value||'').trim();if(!body)return;
- if(APPWRITE_MESSAGES_TABLE==='SET_MESSAGES_TABLE_ID_AFTER_CREATION'){lobbyNotice('جدول messages هنوز در Appwrite ساخته و شناسه‌اش وارد نشده است.',true);return}
+ if(!APPWRITE_MESSAGES_TABLE){lobbyNotice('جدول messages هنوز در Appwrite ساخته و شناسه‌اش وارد نشده است.',true);return}
  const isMember=currentOnlineRoom.ownerUserId===cloudUser.$id||currentOnlineRoom.guestUserId===cloudUser.$id;
  if(!isMember){lobbyNotice('فقط دو بازیکن عضو اتاق می‌توانند پیام بدهند.',true);return}
  try{
