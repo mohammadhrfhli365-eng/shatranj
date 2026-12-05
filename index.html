@@ -291,6 +291,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 @media(max-width:700px){.menu-hero{animation:none}.card:hover,.panel:hover{transform:none}}
 
 
+.danger-account-btn{background:linear-gradient(135deg,#a51f36,#681426)!important;border:1px solid #ff8797!important;color:#fff!important;box-shadow:0 7px 20px #9b173744}.danger-account-btn:hover{filter:brightness(1.12)}#deleteAccountNotice{margin-top:12px}
+
 /* SHATRANJ-YAR 2.0 — account and league */
 .account-chip{display:flex;align-items:center;gap:8px;background:#292338;border:1px solid #e7b85b66;border-radius:999px;padding:6px 11px;color:#ffe8b1;font:700 12px inherit;cursor:pointer}
 .account-chip .mini-avatar{width:27px;height:27px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#e7b85b,#8f1d35);color:#211725;font-size:15px}
@@ -370,6 +372,18 @@ header{gap:8px}header>div:first-child{min-width:0}
 .online-chat-form input{flex:1;min-width:0}
 .online-next-note{font-size:12px;color:#d7bd87;border-right:3px solid var(--gold);padding-right:10px}
 @media(max-width:520px){.online-room-top{align-items:flex-start}.online-chat-messages{height:260px}.online-create-box{padding:12px}}
+
+
+/* Final online lobby polish */
+.online-create-box,.online-room-card{border:1px solid #d9b66c55!important;border-radius:18px!important;box-shadow:0 12px 28px #08152222}
+.online-create-box{background:linear-gradient(135deg,#fffaf0,#f4ead7)!important;padding:18px!important}
+.online-room-card{background:linear-gradient(145deg,#fffdf7,#f1e7d5)!important;padding:15px!important}
+.online-chat-open{box-shadow:0 10px 28px #0005!important;border:1px solid #f0cf82!important}
+.online-chat-panel{box-shadow:0 20px 60px #0009!important}
+.online-countdown-overlay{z-index:9999!important}
+.online-countdown-overlay.show #onlineCountdownNumber{animation:onlineCountPop .82s ease both}
+@keyframes onlineCountPop{0%{transform:scale(.45);opacity:.2}45%{transform:scale(1.18);opacity:1}100%{transform:scale(1);opacity:1}}
+@media(max-width:600px){.online-game-area{padding:8px!important;margin:12px auto!important}.online-lobby-screen{padding:12px!important}.online-board .sq{font-size:clamp(25px,9vw,42px)!important}}
 
 </style>
 </head>
@@ -456,7 +470,7 @@ header{gap:8px}header>div:first-child{min-width:0}
   <div class="stat-tile"><strong id="statPlayed">0</strong><span>کل بازی‌ها</span></div>
   <div class="stat-tile"><strong id="statRate">۰٪</strong><span>درصد برد</span></div>
  </div>
- <div class="action-row"><button class="btn" onclick="openLeague()">🏆 مشاهده رتبه من</button><button class="btn secondary" onclick="logoutAccount()">خروج از حساب</button></div>
+ <div class="action-row"><button class="btn" onclick="openLeague()">🏆 مشاهده رتبه من</button><button class="btn secondary" onclick="logoutAccount()">خروج از حساب</button><button class="btn danger-account-btn" onclick="deleteMyAccount()">🗑 حذف اکانت</button></div><p id="deleteAccountNotice" class="notice danger-note" role="status">حذف اکانت برگشت‌پذیر نیست. با تأیید نهایی، حساب در Appwrite مسدود و پروفایل شطرنج‌یار حذف می‌شود.</p>
  <p class="notice">آمار بازی با ربات در سرور ثبت می‌شود. بازی دونفره روی یک دستگاه در آمار شخصی حساب نمی‌شود.</p>
 </section>
 <section id="league" class="screen panel">
@@ -539,8 +553,8 @@ async function ensureProfileRow(user,username='',displayName=''){
  try{return cleanProfile(await getProfileRow(user.$id))}catch(e){if(e.code!==404)throw e}
  if(!username||!displayName)throw new Error('پروفایل این حساب هنوز ساخته نشده است. برای تکمیل پروفایل دوباره ثبت‌نام نکن؛ با پشتیبانی سایت تماس بگیر.');
  const row={username,userId:user.$id,displayName,wins:0,draws:0,losses:0,joined:new Date().toISOString()};
- const permissions=[`read("any")`,`update("user:${user.$id}")`];
- try{return cleanProfile(await appwriteRequest(APPWRITE_ROWS,'POST',{rowId:user.$id,data:row,permissions}))}
+ // Do not send custom row permissions: this TablesDB setup uses table-level roles.
+ try{return cleanProfile(await appwriteRequest(APPWRITE_ROWS,'POST',{rowId:user.$id,data:row}))}
  catch(e){if(e.code===409)return cleanProfile(await getProfileRow(user.$id));throw e}
 }
 /* امنیت نشست: در هر بار باز شدن سایت، نشست قبلی همین مرورگر بسته می‌شود.
@@ -607,6 +621,25 @@ async function loginAccount(){
  if(!email||password.length<1){setAuthMessage('برای ورود، ایمیل ثبت‌نام و رمز عبور را وارد کن.',true);return}
  try{setAuthMessage('در حال ورود به حساب ابری…');await appwriteRequest('/account/sessions/email','POST',{email,password});cloudUser=await appwriteRequest('/account');cloudProfile=await ensureProfileRow(cloudUser);syncHeader();await openProfile();
  }catch(e){setAuthMessage(e.message||'ورود انجام نشد.',true)}
+}
+async function deleteMyAccount(){
+ if(!cloudUser||!cloudProfile){alert('برای حذف اکانت ابتدا وارد حساب خودت شو.');return}
+ const first=confirm('هشدار: با حذف اکانت، دسترسی این حساب به شطرنج‌یار قطع می‌شود و پروفایل و امتیازهای آن حذف می‌شوند. ادامه می‌دهی؟');
+ if(!first)return;
+ const typed=prompt('برای تأیید نهایی، عبارت «حذف اکانت» را دقیقاً وارد کن:');
+ if(typed!=='حذف اکانت'){alert('حذف اکانت لغو شد.');return}
+ const btn=document.querySelector('.danger-account-btn');if(btn){btn.disabled=true;btn.textContent='در حال حذف اکانت…'}
+ try{
+  // ابتدا پروفایل عمومی کاربر را حذف می‌کنیم؛ شناسه ردیف برابر شناسه کاربر است.
+  await appwriteRequest(APPWRITE_ROWS+'/'+encodeURIComponent(cloudUser.$id),'DELETE');
+  // Appwrite Account API حساب را غیرفعال/مسدود می‌کند و نشست جاری را می‌بندد.
+  await appwriteRequest('/account','DELETE');
+  cloudUser=null;cloudProfile=null;cloudReady=false;syncHeader();
+  alert('اکانت از دسترس خارج شد و پروفایل شطرنج‌یار حذف شد.');show('home');
+ }catch(e){
+  if(btn){btn.disabled=false;btn.textContent='🗑 حذف اکانت'}
+  const note=document.getElementById('deleteAccountNotice');if(note){note.textContent='حذف انجام نشد: '+(e.message||'خطای نامشخص')+' — ممکن است مجوز حذف ردیف پروفایل یا دسترسی Account API کافی نباشد.';note.classList.add('danger-note')}
+ }
 }
 async function logoutAccount(){try{await appwriteRequest('/account/sessions/current','DELETE')}catch(e){}cloudUser=null;cloudProfile=null;syncHeader();show('home')}
 async function openLeague(){
@@ -805,8 +838,9 @@ async function createOnlineRoom(){
   if(!(await window.ensureChessLib()))throw new Error('کتابخانه شطرنج بارگذاری نشد؛ اتصال اینترنت را بررسی کن.');
   const passwordHash=await hashRoomPassword(password);
   const row={ownerUserId:cloudUser.$id,ownerDisplayName:cloudProfile.displayName,guestUserId:'',guestDisplayName:'',lobbyName:roomName,visibility,passwordHash,status:'waiting',gameState:new Chess().fen(),currentTurn:'w',moveCount:0,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()};
-  const permissions=[`read("any")`,`update("user:${cloudUser.$id}")`,`delete("user:${cloudUser.$id}")`];
-  const created=await appwriteRequest(roomRowsUrl(),'POST',{rowId:'unique()',data:row,permissions});
+  // Omit custom row permissions here. Appwrite grants the creator default
+  // row access; custom user roles require a verified user JWT.
+  const created=await appwriteRequest(roomRowsUrl(),'POST',{rowId:'unique()',data:row});
   document.getElementById('onlineRoomName').value='';document.getElementById('onlineRoomPassword').value='';
   onlineNotice('اتاق ساخته شد. کد اتاق: '+created.$id);
   await openOnlineLobby(created);
@@ -858,7 +892,6 @@ async function openOnlineLobby(room){
   try{
    const fresh=await appwriteRequest(roomRowsUrl()+'/'+encodeURIComponent(currentOnlineRoom.$id));if(!currentOnlineRoom||fresh.$id!==currentOnlineRoom.$id)return;
    currentOnlineRoom=fresh;updateOnlineLobbyInfo(fresh);
-   if(fresh.guestUserId&&fresh.ownerUserId===cloudUser.$id)await grantGuestMovePermission(fresh);
    if(fresh.gameState&&fresh.gameState!==onlineLastFen){onlineLastFen=fresh.gameState;const before=onlineGame?.fen();if(onlineGame&&before!==fresh.gameState){try{onlineGame.load(fresh.gameState);onlineSelected=null;renderOnlineBoard() }catch(e){lobbyNotice('دریافت وضعیت بازی ناموفق بود؛ منتظر همگام‌سازی بعدی هستیم.',true)}}}
    updateCountdownAndGameVisibility();
   }catch(e){/* اتصال در دور بعد دوباره بررسی می‌شود */}
@@ -870,14 +903,8 @@ function updateOnlineLobbyInfo(room){
  document.getElementById('onlineOpponentTag').textContent='♚ '+escapeHtml(cloudUser?.$id===room.ownerUserId?(room.guestDisplayName||'بازیکن سیاه'):room.ownerDisplayName||'بازیکن سفید');
  document.getElementById('onlineSelfTag').textContent=(cloudUser?.$id===room.ownerUserId?'♔ ':'♚ ')+(cloudProfile?.displayName||'شما');
 }
-async function grantGuestMovePermission(room){
- if(!room.guestUserId||room._guestUpdateGranted===room.guestUserId)return;
- try{
-  const permissions=[`read("any")`,`update("user:${room.ownerUserId}")`,`delete("user:${room.ownerUserId}")`,`update("user:${room.guestUserId}")`];
-  await appwriteRequest(roomRowsUrl()+'/'+encodeURIComponent(room.$id),'PATCH',{permissions});
-  window._onlineGuestGranted=room.guestUserId;
- }catch(e){/* اگر سطح جدول اجازه ندهد، پیام خطای واقعی هنگام حرکت نمایش داده می‌شود */}
-}
+// Row-level user permissions are omitted; configure access at table level in Appwrite.
+
 function renderOnlineBoard(){
  const board=document.getElementById('onlineBoard');if(!board||!onlineGame)return;
  const isWhite=currentOnlineRoom&&cloudUser?.$id===currentOnlineRoom.ownerUserId;
@@ -938,9 +965,6 @@ async function deleteOnlineRoom(){
  const room=currentOnlineRoom,id=room.$id;
  try{
   lobbyNotice('در حال حذف اتاق…');
-  // Grant the owner an explicit delete permission as well, including for rooms created before this update.
-  const permissions=[`read("any")`,`update("user:${cloudUser.$id}")`,`delete("user:${cloudUser.$id}")`];
-  await appwriteRequest(roomRowsUrl()+'/'+encodeURIComponent(id),'PATCH',{permissions});
   await appwriteRequest(roomRowsUrl()+'/'+encodeURIComponent(id),'DELETE');
   if(onlineChatPoll)clearInterval(onlineChatPoll);if(onlineStatePoll)clearInterval(onlineStatePoll);if(onlineCountdownTimer)clearInterval(onlineCountdownTimer);
   onlineChatPoll=null;onlineStatePoll=null;onlineCountdownTimer=null;currentOnlineRoom=null;onlineGame=null;
@@ -971,9 +995,8 @@ async function sendOnlineMessage(event){
  if(!isMember){lobbyNotice('فقط دو بازیکن عضو اتاق می‌توانند پیام بدهند.',true);return}
  try{
   const row={lobbyId:currentOnlineRoom.$id,senderUserId:cloudUser.$id,senderName:cloudProfile.displayName,body,createdAt:new Date().toISOString()};
-  const permissions=[`read("user:${currentOnlineRoom.ownerUserId}")`];
-  if(currentOnlineRoom.guestUserId)permissions.push(`read("user:${currentOnlineRoom.guestUserId}")`);
-  await appwriteRequest(APPWRITE_MESSAGES_ROWS,'POST',{rowId:'unique()',data:row,permissions});
+  // Message rows inherit the messages table permissions; custom user roles are not sent.
+  await appwriteRequest(APPWRITE_MESSAGES_ROWS,'POST',{rowId:'unique()',data:row});
   input.value='';await refreshOnlineChat(true);
  }catch(e){lobbyNotice('ارسال پیام ناموفق بود: '+e.message,true)}
 }
